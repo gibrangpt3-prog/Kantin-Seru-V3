@@ -7,6 +7,9 @@
     "start": "node server.js",
     "check:db": "node scripts/check-postgres.js"
   },
+  "overrides": {
+  "node-gyp": "^10.2.0"
+},
   "dependencies": {
     "bcryptjs": "^3.0.3",
     "better-sqlite3": "^13.0.3",
