@@ -1,0 +1,1068 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Dashboard Penjual | KantinHijau</title>
+  <style>
+
+:root{--green:#087b49;--green2:#0d9258;--ink:#15231c;--muted:#66766d;--line:#e8eee9;--bg:#f4f8f5;--white:#fff;--shadow:0 5px 22px rgba(26,65,43,.055)}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--ink);font-family:Inter,"Segoe UI",Arial,sans-serif}
+button,input{font:inherit}button{border:0;border-radius:10px;padding:10px 15px;background:var(--green);color:white;font-weight:700;cursor:pointer;transition:.18s}button:hover{background:#06643c;transform:translateY(-1px)}button:disabled{opacity:.55;cursor:wait}
+.kh-layout{min-height:100vh;display:grid;grid-template-columns:260px minmax(0,1fr)}
+.kh-sidebar{position:sticky;top:0;height:100vh;padding:22px 16px;background:linear-gradient(180deg,#f8fcf9,#edf6ef);border-right:1px solid #e3eee5;display:flex;flex-direction:column}
+.kh-brand{display:flex;align-items:center;gap:12px;padding:4px 8px 28px}.kh-brand-mark{width:42px;height:42px;border-radius:13px;background:#dff5e6;color:var(--green);display:grid;place-items:center;overflow:hidden;flex-shrink:0}.kh-brand-mark img{width:100%;height:100%;object-fit:contain;padding:3px}.kh-brand strong{display:block;font-size:21px;color:#09663e;letter-spacing:-.7px}.kh-brand small{color:#53675b;font-size:13px}
+.kh-nav{display:grid;gap:7px}.kh-nav a{display:flex;align-items:center;gap:14px;padding:13px 14px;border-radius:12px;color:#1d3026;text-decoration:none;font-weight:650}.kh-nav a span{font-size:20px;width:25px;text-align:center}.kh-nav a.active,.kh-nav a:hover{background:linear-gradient(100deg,#0b8950,#087345);color:#fff;box-shadow:0 5px 12px #087b4920}
+.kh-sidebar-bottom{margin-top:auto}.kh-profile-mini{display:flex;align-items:center;gap:12px;padding:12px;background:#ffffffb8;border:1px solid var(--line);border-radius:15px;margin-bottom:10px}.kh-avatar{width:44px;height:44px;border-radius:12px;background:#d8f5df;display:grid;place-items:center;font-size:24px}.kh-profile-mini strong{display:block;font-size:14px}.kh-profile-mini small{color:var(--muted)}
+.kh-logout{width:100%;background:#fff;color:#d52e2e;border:1px solid var(--line);padding:14px;text-align:left}.kh-logout:hover{background:#fff1f1;color:#c21f1f}
+.kh-main{min-width:0}.kh-topbar{height:78px;background:#ffffffd9;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 30px;gap:20px;position:sticky;top:0;z-index:5;backdrop-filter:blur(12px)}
+.kh-search{max-width:770px;flex:1;border:1px solid #e0e9e2;border-radius:28px;background:#fbfdfb;padding:12px 18px;color:#75847a}.kh-top-user{display:flex;align-items:center;gap:12px;font-size:14px}.kh-top-user .kh-avatar{border-radius:50%;width:42px;height:42px}
+.kh-content{padding:26px 28px 42px;max-width:1700px;margin:auto}.kh-welcome{display:flex;justify-content:space-between;align-items:center;gap:18px;margin:0 0 22px}.kh-welcome h1{font-size:29px;letter-spacing:-.8px;margin:0 0 5px}.kh-welcome p{margin:0;color:var(--muted)}.kh-date{background:#fff;border:1px solid var(--line);border-radius:14px;padding:12px 17px;color:#53645a;font-weight:650;white-space:nowrap}
+.kh-stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-bottom:22px}.kh-stat{padding:18px;border-radius:16px;display:flex;align-items:center;gap:15px;border:1px solid transparent;min-height:112px}.kh-stat:nth-child(1){background:#eaf8ed;border-color:#dff0e3}.kh-stat:nth-child(2){background:#e9f8ed;border-color:#dff0e3}.kh-stat:nth-child(3){background:#fff7e4;border-color:#f8edcf}.kh-stat:nth-child(4){background:#eaf5ff;border-color:#dcecf9}.kh-stat-icon{width:62px;height:62px;border-radius:50%;display:grid;place-items:center;background:#d3f1db;font-size:27px;flex-shrink:0}.kh-stat:nth-child(3) .kh-stat-icon{background:#ffedc2}.kh-stat:nth-child(4) .kh-stat-icon{background:#d7ebff}.kh-stat strong{display:block;font-size:26px;line-height:1.2}.kh-stat span{font-size:14px;color:#31453a}
+.kh-grid-top{display:grid;grid-template-columns:minmax(0,1.8fr) minmax(260px,.9fr) minmax(230px,.68fr);gap:14px;align-items:stretch}.kh-grid-bottom{display:grid;grid-template-columns:1.1fr 1fr;gap:14px;margin-top:14px}
+.kh-card{background:#fff;border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow);padding:18px;min-width:0}.kh-card-head{display:flex;align-items:center;justify-content:space-between;gap:12px;border-bottom:1px solid #eff2ef;padding-bottom:13px;margin-bottom:12px}.kh-card-head h2{font-size:18px;margin:0}.kh-link{color:var(--green);font-weight:700;text-decoration:none;font-size:13px}
+.kh-orders-preview{display:grid;gap:0}.kh-order-line{display:grid;grid-template-columns:80px minmax(120px,1fr) auto auto;gap:12px;align-items:center;padding:14px 0;border-bottom:1px solid #eff2ef}.kh-order-line:last-child{border-bottom:0}.kh-order-id strong{display:block}.kh-order-id small,.kh-order-customer small{display:block;color:var(--muted);font-size:12px}.kh-order-customer{display:flex;align-items:center;gap:10px;min-width:0}.kh-person{width:42px;height:42px;border-radius:50%;background:#e3f5e9;color:#087b49;display:grid;place-items:center;font-size:19px;flex-shrink:0}.kh-order-customer strong{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.kh-order-total{font-weight:750;white-space:nowrap}.kh-order-actions{display:flex;gap:7px}.kh-order-actions button{padding:9px 12px;font-size:12px}.kh-order-actions .reject{background:#fff;color:#dc3333;border:1px solid #f4bcbc}
+.kh-chart{height:215px;display:flex;align-items:flex-end;gap:14px;padding:20px 6px 0;border-bottom:1px solid #e8eee9;background:repeating-linear-gradient(to top,transparent 0,transparent 39px,#edf1ed 40px)}.kh-bar-col{flex:1;height:100%;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:7px;min-width:0}.kh-bar{width:min(24px,75%);min-height:3px;border-radius:5px 5px 0 0;background:linear-gradient(180deg,#74c99a,#0b8550)}.kh-bar-col small{font-size:11px;color:var(--muted)}
+.kh-activity{display:grid;gap:18px}.kh-activity-item{display:flex;align-items:flex-start;gap:11px}.kh-activity-icon{width:42px;height:42px;border-radius:50%;background:#e6f6eb;color:#087b49;display:grid;place-items:center;font-size:19px;flex-shrink:0}.kh-activity-item p{margin:0;font-size:13px;line-height:1.45}.kh-activity-item small{color:var(--muted)}
+.kh-best-list{display:grid}.kh-best-item{display:grid;grid-template-columns:34px 52px minmax(0,1fr) minmax(80px,1fr);align-items:center;gap:12px;padding:10px 0;border-bottom:1px solid #eff2ef}.kh-rank{width:32px;height:32px;border-radius:50%;background:#fff3d8;display:grid;place-items:center;font-weight:800}.kh-food-thumb{width:50px;height:50px;border-radius:12px;background:#f0f4ef;display:grid;place-items:center;font-size:22px}.kh-best-item strong{display:block;font-size:14px}.kh-best-item small{color:var(--muted)}.kh-progress{height:12px;border-radius:20px;background:#edf0ee;overflow:hidden}.kh-progress i{display:block;height:100%;background:linear-gradient(90deg,#0a8a50,#087344);border-radius:20px}
+#menuPanel{margin-top:14px;scroll-margin-top:95px}.kh-menu-layout{display:grid;grid-template-columns:minmax(260px,.8fr) minmax(0,1.2fr);gap:18px}.kh-menu-form{background:#f8fbf8;border:1px solid var(--line);border-radius:13px;padding:15px}.menu-form-grid{display:grid;grid-template-columns:1fr;gap:10px;margin:12px 0}.menu-form-grid label,.menu-row label{display:flex;flex-direction:column;gap:6px;font-size:13px;font-weight:650}.menu-form-grid input,.menu-row input{width:100%;min-width:0;padding:10px;border:1px solid #dce6dd;border-radius:9px;background:white;font:inherit}.menu-row{border:1px solid var(--line);border-radius:12px;padding:14px;margin:10px 0;background:#fff}.menu-row h4{margin:0 0 12px;display:flex;justify-content:space-between;align-items:center}.menu-row-grid{display:grid;grid-template-columns:2fr 1fr 1fr;gap:10px}.menu-actions{display:flex;flex-wrap:wrap;gap:7px;margin-top:12px}.menu-actions button{font-size:12px;padding:9px 12px}.menu-row button.secondary{background:#edf5ef;color:#176c43}.menu-row button.danger{background:#fff0ef;color:#c32c2c}.menu-disabled{opacity:.72;background:#f8f8f8}
+#orders{display:grid;gap:12px}.order{background:#fff;border:1px solid var(--line);border-radius:13px;padding:16px;margin:0;box-shadow:none}.order .topline{display:flex;justify-content:space-between;gap:12px;align-items:center}.order h3{margin:0}.order .items{background:#f7faf7;padding:12px;border-radius:9px;line-height:1.8}.order button.danger{background:#fff0ef;color:#bd2929}.proof{margin-top:12px;padding:14px;border:1px solid var(--line);border-radius:11px}.proof img{display:block;max-width:100%;width:280px;max-height:280px;object-fit:contain;border-radius:9px;margin:10px 0}
+#notice,#menuNotice{white-space:pre-wrap;color:var(--muted);font-size:13px}.error{color:#b42318!important}.secondary{background:#edf4ef;color:#176c43}.danger{background:#b42318;color:white}
+#refreshButton,#refreshMenuButton{background:#edf5ef;color:#176c43}
+@media(max-width:1180px){.kh-grid-top{grid-template-columns:1.4fr 1fr}.kh-activity-card{grid-column:1/-1}.kh-activity{grid-template-columns:repeat(3,1fr)}.kh-stats{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:850px){.kh-layout{grid-template-columns:76px minmax(0,1fr)}.kh-sidebar{padding:18px 9px}.kh-brand{justify-content:center;padding:4px 0 25px}.kh-brand>div:last-child,.kh-nav a .nav-label,.kh-profile-mini>div:last-child,.kh-logout .nav-label{display:none}.kh-nav a{justify-content:center;padding:13px 6px}.kh-nav a span{width:auto}.kh-profile-mini{justify-content:center;padding:8px}.kh-logout{text-align:center;padding:12px}.kh-content{padding:20px 16px}.kh-grid-top{grid-template-columns:1fr 1fr}.kh-orders-card{grid-column:1/-1}.kh-menu-layout{grid-template-columns:1fr}}
+@media(max-width:600px){.kh-layout{display:block}.kh-sidebar{position:relative;height:auto;padding:10px;display:block}.kh-brand{justify-content:flex-start;padding:0 8px 10px}.kh-brand>div:last-child{display:block}.kh-nav{display:flex;overflow:auto}.kh-nav a{white-space:nowrap;padding:9px 12px}.kh-nav a .nav-label{display:inline}.kh-sidebar-bottom{display:none}.kh-topbar{height:auto;padding:12px 14px}.kh-search{font-size:12px}.kh-top-user>div:last-child{display:none}.kh-content{padding:16px 12px}.kh-welcome{align-items:flex-start;flex-direction:column}.kh-welcome h1{font-size:23px}.kh-date{font-size:12px}.kh-stats{gap:8px}.kh-stat{padding:12px;gap:9px;min-height:90px}.kh-stat-icon{width:42px;height:42px;font-size:19px}.kh-stat strong{font-size:19px}.kh-stat span{font-size:11px}.kh-grid-top,.kh-grid-bottom{grid-template-columns:1fr}.kh-activity-card{grid-column:auto}.kh-activity{grid-template-columns:1fr 1fr}.kh-order-line{grid-template-columns:62px minmax(0,1fr);}.kh-order-total,.kh-order-actions{grid-column:2}.kh-order-actions{justify-content:flex-start}.menu-row-grid{grid-template-columns:1fr 1fr}.menu-row-grid label:first-child{grid-column:1/-1}}
+
+
+.page-view[hidden]{display:none!important}.page-notice{margin:0 0 12px;color:var(--muted);font-size:13px}.tenant-logo{object-fit:cover;border-radius:50%;border:1px solid #e3eee5;background:#fff}.kh-profile-mini .tenant-logo{width:44px;height:44px}.kh-top-user .tenant-logo{width:42px;height:42px}.dashboard-menu-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:12px}.dashboard-menu-item{display:flex;align-items:center;gap:12px;padding:13px;border:1px solid var(--line);border-radius:13px;background:#fbfdfb}.dashboard-menu-icon{width:48px;height:48px;border-radius:12px;background:#eaf6ed;display:grid;place-items:center;font-size:22px;flex-shrink:0}.dashboard-menu-item strong{display:block}.dashboard-menu-item small{display:block;color:var(--muted)}.settings-identity{display:flex;align-items:center;gap:18px}.settings-logo{width:90px;height:90px;object-fit:cover;border-radius:50%;border:1px solid var(--line);background:#fff}.settings-identity h3{margin:0 0 5px}.table-wrap{overflow-x:auto}table{width:100%;border-collapse:collapse}th,td{text-align:left;padding:12px;border-bottom:1px solid var(--line);font-size:13px}th{color:var(--muted);background:#f8fbf8}#orders{display:grid;gap:12px}.order{background:#fff;border:1px solid var(--line);border-radius:13px;padding:16px}.order .topline{display:flex;justify-content:space-between;gap:12px;align-items:center}.order h3{margin:0}.order .items{background:#f7faf7;padding:12px;border-radius:9px;line-height:1.8}.proof{margin-top:12px;padding:14px;border:1px solid var(--line);border-radius:11px}.proof img{display:block;max-width:100%;width:280px;max-height:280px;object-fit:contain;border-radius:9px;margin:10px 0}.order .danger{background:#fff0ef;color:#bd2929}.order button{margin:5px 5px 5px 0}.report-stats{margin-top:4px}
+
+
+/* Foto menu milik tenant */
+.seller-menu-photo-line{display:flex;align-items:center;gap:12px;margin-bottom:12px}
+.seller-menu-photo{width:76px;height:76px;object-fit:cover;border-radius:12px;border:1px solid #e3eae2;background:#f4f8f5}
+.seller-menu-photo-empty{display:grid;place-items:center;font-size:28px}
+.seller-food-thumb{width:54px;height:54px;object-fit:cover;border-radius:12px;border:1px solid #e3eae2}
+.menu-photo-field{grid-column:1/-1}
+.menu-form-grid input[type=file],.menu-row input[type=file]{padding:9px;background:#f8fbf8;border:1px dashed #b8cbb9;border-radius:10px}
+
+
+/* Editor pilihan menu */
+.option-editor-overlay{position:fixed;inset:0;z-index:1000;background:#10251bb8;display:grid;place-items:center;padding:18px}
+.option-editor{width:min(760px,100%);max-height:90vh;overflow:auto;background:#fff;border-radius:18px;padding:22px;box-shadow:0 20px 70px #10251b55}
+.option-editor-head,.option-editor-foot,.option-group-title{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.option-editor-head{border-bottom:1px solid var(--line);padding-bottom:14px;margin-bottom:16px}
+.option-editor-head h2{margin:0;font-size:21px}.option-editor-head p{margin:4px 0 0;color:var(--muted)}
+.option-close{font-size:24px;padding:3px 12px;background:#edf5ef;color:#315640}
+.option-create-group,.option-group-card{border:1px solid var(--line);border-radius:13px;padding:15px;margin:12px 0;background:#fbfdfb}
+.option-create-group h3{margin:0 0 12px;font-size:15px}
+.option-create-grid{display:grid;grid-template-columns:1.2fr 1.5fr auto;gap:10px;align-items:end;margin-bottom:12px}
+.option-create-grid label,.option-add-row label{display:grid;gap:6px;font-size:12px;font-weight:700}
+.option-create-grid input,.option-create-grid select,.option-add-row input{min-width:0;width:100%;padding:10px;border:1px solid #dce6dd;border-radius:9px;background:#fff}
+.option-required{display:flex!important;align-items:center;gap:7px;white-space:nowrap;padding:10px 0}
+.option-required input{width:auto!important}
+.option-group-title{padding-bottom:10px;border-bottom:1px solid #edf1ed}.option-group-title small{display:block;color:var(--muted);font-size:12px}
+.option-item-row{display:grid;grid-template-columns:1fr auto auto;align-items:center;gap:10px;padding:9px 0;border-bottom:1px solid #edf1ed;font-size:13px}
+.option-item-row .danger,.option-group-title .danger{background:#fff0f0;color:#c52c2c;border:1px solid #f3d1d1;padding:7px 10px;font-size:11px}
+.option-add-row{display:grid;grid-template-columns:1fr 180px auto;gap:9px;align-items:end;padding-top:12px}
+.option-add-row button,.option-create-group [data-add-group]{white-space:nowrap}
+.option-empty{padding:16px;text-align:center;color:var(--muted)}
+.option-editor-foot{border-top:1px solid var(--line);padding-top:14px;margin-top:16px}
+.option-editor-message{font-size:12px;color:var(--muted);margin-right:auto}
+.student-logout-button{margin-left:12px;padding:8px 12px;background:#fff;color:#b42323;border:1px solid #f0d4d4;font-size:12px}
+.student-logout-button:hover{background:#fff1f1}
+.tenant-card-image{width:100%;height:100%;object-fit:cover;border-radius:inherit}
+.tenant-card-icon:has(.tenant-card-image){overflow:hidden;padding:0}
+@media(max-width:600px){.option-create-grid,.option-add-row{grid-template-columns:1fr}.option-editor{padding:15px}.option-editor-foot{flex-wrap:wrap}}
+</style>
+</head>
+<body>
+<div class="kh-layout">
+  <aside class="kh-sidebar">
+    <div class="kh-brand">
+      <div class="kh-brand-mark"><img src="/images/logo-polteknaker.jpg" alt="Logo POLTEKNAKER"></div>
+      <div><strong>KantinHarmoni</strong><small>Panel Pemilik Kantin</small></div>
+    </div>
+    <nav class="kh-nav">
+      <a class="active" href="#dashboard" data-page="dashboard"><span>⌂</span><b class="nav-label">Dashboard</b></a>
+      <a href="#menuPage" data-page="menuPage"><span>♜</span><b class="nav-label">Kelola Menu</b></a>
+      <a href="#ordersPage" data-page="ordersPage"><span>▤</span><b class="nav-label">Pesanan Masuk</b></a>
+      <a href="#historyPage" data-page="historyPage"><span>▧</span><b class="nav-label">Riwayat Pesanan</b></a>
+      <a href="#reportPage" data-page="reportPage"><span>▥</span><b class="nav-label">Laporan Penjualan</b></a>
+      <a href="#settingsPage" data-page="settingsPage"><span>⚙</span><b class="nav-label">Pengaturan</b></a>
+    </nav>
+    <div class="kh-sidebar-bottom">
+      <div class="kh-profile-mini"><img class="kh-avatar tenant-logo" id="tenantLogoSide" alt="Logo tenant"><div><strong id="tenantName">Memuat kantin...</strong><small>Pemilik Kantin</small></div></div>
+      <button id="logoutButton" class="kh-logout"><span>⇥</span> <span class="nav-label">Keluar</span></button>
+    </div>
+  </aside>
+  <div class="kh-main">
+    <header class="kh-topbar">
+      <div class="kh-search">⌕ &nbsp; Cari pesanan, menu, atau pelanggan...</div>
+      <div class="kh-top-user"><span style="font-size:22px">♧</span><img class="kh-avatar tenant-logo" id="tenantLogoTop" alt="Logo tenant"><div><strong id="sellerUsername">...</strong><br><small>Pemilik Kantin</small></div></div>
+    </header>
+    <main class="kh-content">
+      <div id="notice" role="status" class="page-notice">Memeriksa sesi login...</div>
+
+      <section class="page-view" id="dashboardPage" data-view="dashboard">
+        <section class="kh-welcome">
+          <div><h1>Dashboard</h1><p>Ringkasan menu yang tersedia dan paling banyak dipesan.</p></div>
+          <div class="kh-date" id="todayDate">Hari Ini</div>
+        </section>
+        <section class="kh-card dashboard-menu-card">
+          <div class="kh-card-head"><h2>Menu yang Dijual</h2><span class="muted">Menu aktif di kantin Anda</span></div>
+          <div id="dashboardMenuList" class="dashboard-menu-grid"><p class="muted">Memuat menu...</p></div>
+        </section>
+        <section class="kh-card" style="margin-top:14px">
+          <div class="kh-card-head"><h2>Menu Paling Banyak Dipesan</h2></div>
+          <div class="kh-best-list" id="bestMenuList"><p class="muted">Menunggu data pesanan...</p></div>
+        </section>
+      </section>
+
+      <section class="page-view" id="menuPage" data-view="menuPage" hidden>
+        <section class="kh-welcome"><div><h1>Kelola Menu</h1><p>Tambah, ubah, aktifkan, atau nonaktifkan menu kantin Anda.</p></div></section>
+        <section class="kh-card" id="menuPanel">
+          <div class="kh-card-head"><h2>Kelola Menu Makanan</h2><button type="button" id="refreshMenuButton" class="secondary">Muat Ulang Menu</button></div>
+          <div class="kh-menu-layout">
+            <div class="kh-menu-form"><h3>Tambah Menu</h3>
+              <form id="menuForm"><div class="menu-form-grid">
+                <label>Nama makanan<input id="menuName" type="text" maxlength="100" placeholder="Contoh: Nasi Goreng" required></label>
+                <label>Harga (Rp)<input id="menuPrice" type="number" min="0" step="1" placeholder="15000" required></label>
+                <label>Stok awal<input id="menuStock" type="number" min="0" step="1" placeholder="20" required></label>
+                <label>Kategori menu<select id="menuCategory" required><option value="">Pilih kategori</option><option value="makanan">Makanan berat</option><option value="camilan">Camilan</option><option value="minuman">Minuman</option><option value="sehat">Makanan sehat</option><option value="lainnya">Lainnya</option></select></label>
+                <label class="menu-photo-field">Foto makanan (JPG, PNG, WebP)<input id="menuImage" type="file" accept="image/jpeg,image/png,image/webp"></label>
+              </div><button type="submit" id="saveMenuButton">+ Tambah Menu</button></form>
+              <p id="menuNotice" role="status"></p>
+            </div>
+            <div><h3>Daftar Menu Saya</h3><div id="menuList"><p class="muted">Memuat daftar menu...</p></div></div>
+          </div>
+        </section>
+      </section>
+
+      <section class="page-view" id="ordersPage" data-view="ordersPage" hidden>
+        <section class="kh-welcome"><div><h1>Pesanan Masuk</h1><p>Periksa pesanan baru dan perbarui status pengerjaannya.</p></div><button id="refreshButton" class="secondary">Muat Ulang</button></section>
+        <section class="kh-card"><div class="kh-card-head"><h2>Daftar Pesanan</h2><strong id="orderCount">0 pesanan</strong></div><div id="orders"><p class="muted">Memuat pesanan...</p></div></section>
+      </section>
+
+      <section class="page-view" id="historyPage" data-view="historyPage" hidden>
+        <section class="kh-welcome"><div><h1>Riwayat Pesanan</h1><p>Semua pesanan dari mahasiswa, termasuk pesanan yang sudah selesai.</p></div><button id="refreshHistoryButton" class="secondary">Muat Ulang</button></section>
+        <section class="kh-card"><div class="kh-card-head"><h2>Riwayat Seluruh Pesanan</h2></div><div id="historyOrders"><p class="muted">Memuat riwayat...</p></div></section>
+      </section>
+
+      <section class="page-view" id="reportPage" data-view="reportPage" hidden>
+        <section class="kh-welcome"><div><h1>Laporan Penjualan</h1><p>Ringkasan penjualan berdasarkan pesanan yang sudah siap atau selesai.</p></div><button id="refreshReportButton" class="secondary">Perbarui Laporan</button></section>
+        <section class="kh-stats report-stats">
+          <article class="kh-stat"><div class="kh-stat-icon">Rp</div><div><strong id="reportRevenue">Rp 0</strong><span>Total Penjualan</span></div></article>
+          <article class="kh-stat"><div class="kh-stat-icon">✓</div><div><strong id="reportCompleted">0</strong><span>Pesanan Selesai/Siap</span></div></article>
+          <article class="kh-stat"><div class="kh-stat-icon">▤</div><div><strong id="reportAverage">Rp 0</strong><span>Rata-rata Pesanan</span></div></article>
+          <article class="kh-stat"><div class="kh-stat-icon">♙</div><div><strong id="reportCustomers">0</strong><span>Total Pelanggan</span></div></article>
+        </section>
+        <section class="kh-card"><div class="kh-card-head"><h2>Penjualan 7 Hari Terakhir</h2></div><div class="kh-chart" id="salesChart"><span class="muted">Menunggu data penjualan...</span></div></section>
+        <section class="kh-card" style="margin-top:14px"><div class="kh-card-head"><h2>Rincian Pesanan</h2></div><div class="table-wrap"><table><thead><tr><th>No. Pesanan</th><th>Tanggal</th><th>Pelanggan</th><th>Status</th><th>Total</th></tr></thead><tbody id="reportRows"><tr><td colspan="5">Memuat data...</td></tr></tbody></table></div></section>
+      </section>
+
+      <section class="page-view" id="settingsPage" data-view="settingsPage" hidden>
+        <section class="kh-welcome"><div><h1>Pengaturan</h1><p>Informasi akun dan preferensi dashboard kantin Anda.</p></div></section>
+        <section class="kh-card settings-profile"><div class="kh-card-head"><h2>Profil Pemilik Kantin</h2></div><div class="settings-identity"><img id="tenantLogoSettings" class="settings-logo" alt="Logo tenant"><div><h3 id="settingsTenantName">Memuat nama kantin...</h3><p class="muted">Akun pemilik kantin</p><p><strong>Username:</strong> <span id="settingsUsername">-</span></p></div></div></section>
+        <section class="kh-card" style="margin-top:14px"><div class="kh-card-head"><h2>Pengaturan Dashboard</h2></div><p class="muted">Data pesanan dan menu diperbarui otomatis setiap 10 detik.</p><button type="button" id="refreshSettingsButton" class="secondary">Perbarui Data Dashboard</button></section>
+      </section>
+    </main>
+  </div>
+</div>
+
+<script>
+    
+    
+const ordersElement = document.getElementById("orders");
+const noticeElement = document.getElementById("notice");
+const orderCountElement = document.getElementById("orderCount");
+
+const menuListElement = document.getElementById("menuList");
+const menuNoticeElement = document.getElementById("menuNotice");
+const menuForm = document.getElementById("menuForm");
+
+let dashboardOrders = [];
+let dashboardMenus = [];
+
+document.getElementById("todayDate").textContent =
+  "▣  Hari Ini · " + new Date().toLocaleDateString("id-ID", {
+    day: "2-digit", month: "long", year: "numeric"
+  });
+
+function showSellerPage(page) {
+  const valid = ["dashboard","menuPage","ordersPage","historyPage","reportPage","settingsPage"].includes(page) ? page : "dashboard";
+  document.querySelectorAll(".page-view").forEach(view => { view.hidden = view.dataset.view !== valid; });
+  document.querySelectorAll(".kh-nav a[data-page]").forEach(item => item.classList.toggle("active", item.dataset.page === valid));
+}
+showSellerPage(location.hash.replace("#", ""));
+
+ document.querySelectorAll(".kh-nav a[data-page]").forEach(link => {
+  link.addEventListener("click", event => {
+    event.preventDefault();
+    const page = link.dataset.page;
+    document.querySelectorAll(".page-view").forEach(view => {
+      view.hidden = view.dataset.view !== page;
+    });
+    document.querySelectorAll(".kh-nav a[data-page]").forEach(item => item.classList.toggle("active", item === link));
+    history.replaceState(null, "", `#${page}`);
+    if (page === "menuPage") loadMenus();
+    if (page === "ordersPage" || page === "historyPage" || page === "reportPage") loadOrders();
+  });
+});
+
+document.getElementById("refreshSettingsButton").addEventListener("click", async (event) => {
+  const button = event.currentTarget;
+  const originalText = button.textContent;
+  button.disabled = true;
+  button.textContent = "Memperbarui...";
+  noticeElement.textContent = "Memperbarui data dashboard...";
+  noticeElement.className = "";
+
+  try {
+    await Promise.all([loadOrders(), loadMenus()]);
+    noticeElement.textContent = "Data dashboard berhasil diperbarui.";
+    noticeElement.className = "";
+  } catch (error) {
+    noticeElement.textContent = error.message || "Gagal memperbarui data dashboard.";
+    noticeElement.className = "error";
+  } finally {
+    button.disabled = false;
+    button.textContent = originalText;
+  }
+});
+document.getElementById("refreshMenuButton").addEventListener("click", loadMenus);
+document.getElementById("refreshHistoryButton").addEventListener("click", loadOrders);
+document.getElementById("refreshReportButton").addEventListener("click", loadOrders);
+
+function renderDashboard(orders) {
+  dashboardOrders = orders || [];
+  const paidOrders = dashboardOrders.filter(o => ["siap", "selesai"].includes(String(o.status || "").toLowerCase()));
+  const totalSales = paidOrders.reduce((sum,o)=>sum+Number(o.total||0),0);
+  const customers = new Set(dashboardOrders.map(o=>o.student_name).filter(Boolean));
+  document.getElementById("reportRevenue").textContent = rupiah(totalSales);
+  document.getElementById("reportCompleted").textContent = paidOrders.length;
+  document.getElementById("reportAverage").textContent = rupiah(paidOrders.length ? totalSales/paidOrders.length : 0);
+  document.getElementById("reportCustomers").textContent = customers.size;
+
+  const days = Array.from({length:7},(_,i)=>{const d=new Date();d.setDate(d.getDate()-(6-i));d.setHours(0,0,0,0);return d;});
+  const values = days.map(day => paidOrders.filter(o => {const d=new Date(o.created_at);return !Number.isNaN(d.getTime())&&d.toDateString()===day.toDateString();}).reduce((sum,o)=>sum+Number(o.total||0),0));
+  const max = Math.max(...values,1);
+  document.getElementById("salesChart").innerHTML = days.map((d,i)=>`<div class="kh-bar-col" title="${rupiah(values[i])}"><div class="kh-bar" style="height:${Math.max(3,values[i]/max*100)}%"></div><small>${d.toLocaleDateString("id-ID",{day:"2-digit",month:"short"})}</small></div>`).join("");
+  const rows = [...dashboardOrders].sort((a,b)=>new Date(b.created_at)-new Date(a.created_at));
+  document.getElementById("reportRows").innerHTML = rows.length ? rows.map(o=>`<tr><td>#ORD${String(o.id).padStart(3,"0")}</td><td>${escapeHTML(o.created_at||"-")}</td><td>${escapeHTML(o.student_name||"-")}</td><td>${escapeHTML(statusLabel(o.status))}</td><td>${rupiah(o.total)}</td></tr>`).join("") : '<tr><td colspan="5">Belum ada data pesanan.</td></tr>';
+}
+
+function renderMenuHighlights(menus) {
+  dashboardMenus = menus || [];
+  const counts = new Map();
+  dashboardOrders.forEach(order => (order.items || []).forEach(item => {
+    const key = item.name || "Menu";
+    counts.set(key, (counts.get(key)||0) + Number(item.quantity||0));
+  }));
+  const best = [...counts.entries()].sort((a,b)=>b[1]-a[1]).slice(0,6);
+  document.getElementById("bestMenuList").innerHTML = best.length ? best.map(([name,count],i)=>`
+    <div class="kh-best-item"><div class="kh-rank">${i+1}</div><div class="kh-food-thumb">🍱</div><div><strong>${escapeHTML(name)}</strong><small>${count} terjual</small></div><div class="kh-progress"><i style="width:${Math.max(8,count/(best[0][1]||1)*100)}%"></i></div></div>
+  `).join("") : '<p class="muted">Belum ada data menu terjual.</p>';
+  const available = menus.filter(menu=>menu.available && Number(menu.stock)>0);
+  document.getElementById("dashboardMenuList").innerHTML = available.length ? available.map(menu=>`
+    <article class="dashboard-menu-item">${menu.image_url ? `<img class="seller-food-thumb" src="${escapeHTML(menu.image_url)}" alt="${escapeHTML(menu.name)}">` : '<div class="dashboard-menu-icon">🍽️</div>'}<div><strong>${escapeHTML(menu.name)}</strong><small>${rupiah(menu.price)} · Stok ${Number(menu.stock)||0} · ${escapeHTML(({makanan:"Makanan berat",camilan:"Camilan",minuman:"Minuman",sehat:"Makanan sehat",lainnya:"Lainnya"})[menu.category] || "Belum dikategorikan")}</small></div></article>
+  `).join("") : '<p class="muted">Belum ada menu aktif yang tersedia untuk dijual.</p>';
+}
+
+async function apiRequest(url, options = {}) {
+  const isFormData = typeof FormData !== "undefined" && options.body instanceof FormData;
+  const headers = { ...(options.headers || {}) };
+
+  // Jangan mengatur Content-Type untuk FormData. Browser harus membuat
+  // boundary multipart/form-data sendiri agar multer dapat membaca foto
+  // sekaligus field nama, harga, dan stok.
+  if (options.body && !isFormData && !headers["Content-Type"] && !headers["content-type"]) {
+    headers["Content-Type"] = "application/json";
+  }
+
+  const response = await fetch(url, {
+    credentials: "same-origin",
+    ...options,
+    headers
+  });
+
+  let data = {};
+  const responseType = response.headers.get("content-type") || "";
+  if (responseType.includes("application/json")) {
+    data = await response.json();
+  } else {
+    const message = await response.text();
+    if (!response.ok) throw new Error(message || "Permintaan gagal.");
+  }
+
+  if (!response.ok) throw new Error(data.error || "Permintaan gagal.");
+  return data;
+}
+
+function escapeHTML(value) {
+  return String(value ?? "").replace(/[&<>"']/g, char => ({
+    "&": "&amp;",
+    "<": "&lt;",
+    ">": "&gt;",
+    '"': "&quot;",
+    "'": "&#39;"
+  })[char]);
+}
+
+function rupiah(value) {
+  return new Intl.NumberFormat("id-ID", {
+    style: "currency",
+    currency: "IDR",
+    maximumFractionDigits: 0
+  }).format(Number(value) || 0);
+}
+
+function statusLabel(status) {
+  const labels = {
+    menunggu: "Menunggu",
+    menyiapkan: "Sedang disiapkan",
+    siap: "Siap diambil",
+    selesai: "Selesai"
+  };
+
+  return labels[String(status || "").toLowerCase()] || status || "-";
+}
+
+async function checkSeller() {
+  try {
+    const data = await apiRequest("/api/seller/me");
+
+    document.getElementById("sellerUsername").textContent =
+      data.seller.username;
+
+    document.getElementById("tenantName").textContent = data.seller.tenantName;
+    document.getElementById("settingsTenantName").textContent = data.seller.tenantName;
+    document.getElementById("settingsUsername").textContent = data.seller.username;
+    const tenantLogoPath = `/images/tenant/tenant-${Number(data.seller.tenantId)}.png`;
+    ["tenantLogoSide", "tenantLogoTop", "tenantLogoSettings"].forEach(id => {
+      const image = document.getElementById(id);
+      image.src = tenantLogoPath;
+      image.onerror = () => { image.style.visibility = "hidden"; };
+    });
+
+    loggedIn = true;
+
+    await loadOrders();
+    await loadMenus();
+  } catch (error) {
+    noticeElement.textContent = error.message;
+    noticeElement.className = "error";
+
+    if (
+      error.message.includes("login") ||
+      error.message.includes("sesi penjual")
+    ) {
+      window.location.replace("/seller-login.html");
+    }
+  }
+}
+
+let loadingMenus = false;
+
+async function loadMenus() {
+  if (loadingMenus || !loggedIn) return;
+
+  loadingMenus = true;
+
+  try {
+    const menus = await apiRequest("/api/seller/menu");
+
+    renderMenuHighlights(menus);
+
+    if (!menus.length) {
+      menuListElement.innerHTML =
+        '<p class="muted">Belum ada menu untuk tenant ini. Tambahkan menu pertama kamu di atas.</p>';
+      return;
+    }
+
+    menuListElement.innerHTML = menus.map(menu => `
+      <article class="menu-row ${menu.available ? "" : "menu-disabled"}">
+        <div class="seller-menu-photo-line">${menu.image_url ? `<img class="seller-menu-photo" src="${escapeHTML(menu.image_url)}" alt="${escapeHTML(menu.name)}">` : '<div class="seller-menu-photo seller-menu-photo-empty">🍽️</div>'}<h4>${escapeHTML(menu.name)}
+          ${menu.available
+            ? '<span class="status">Aktif</span>'
+            : '<span class="status">Nonaktif</span>'}
+        </h4></div>
+
+        <div class="menu-row-grid">
+          <label>
+            Nama makanan
+            <input data-field="name" value="${escapeHTML(menu.name)}"
+                   maxlength="100">
+          </label>
+
+          <label>
+            Harga (Rp)
+            <input data-field="price" type="number" min="0" step="1"
+                   value="${Number(menu.price)}">
+          </label>
+
+          <label>
+            Stok
+            <input data-field="stock" type="number" min="0" step="1"
+                   value="${Number(menu.stock)}">
+          </label>
+          <label>Kategori menu<select data-field="category"><option value="makanan" ${menu.category === "makanan" ? "selected" : ""}>Makanan berat</option><option value="camilan" ${menu.category === "camilan" ? "selected" : ""}>Camilan</option><option value="minuman" ${menu.category === "minuman" ? "selected" : ""}>Minuman</option><option value="sehat" ${menu.category === "sehat" ? "selected" : ""}>Makanan sehat</option><option value="lainnya" ${menu.category === "lainnya" ? "selected" : ""}>Lainnya</option></select></label>
+          <label>Ganti foto makanan<input data-field="image" type="file" accept="image/jpeg,image/png,image/webp"></label>
+        </div>
+
+        <p class="muted">
+          ${Number(menu.stock) > 0 && menu.available
+            ? "Menu tersedia bagi mahasiswa."
+            : "Menu tidak bisa dipesan mahasiswa saat ini."}
+        </p>
+
+        <div class="menu-actions">
+          <button class="secondary" data-menu-action="options" data-id="${menu.id}">
+            Atur Varian & Tambahan (${(menu.option_groups || []).length})
+          </button>
+          <button data-menu-action="save" data-id="${menu.id}">
+            Simpan Perubahan
+          </button>
+
+          <button class="secondary"
+                  data-menu-action="toggle"
+                  data-id="${menu.id}"
+                  data-available="${menu.available ? 1 : 0}">
+            ${menu.available ? "Nonaktifkan" : "Aktifkan"}
+          </button>
+
+          <button class="danger"
+                  data-menu-action="remove"
+                  data-id="${menu.id}">
+            Hapus Menu
+          </button>
+        </div>
+      </article>
+    `).join("");
+  } catch (error) {
+    menuNoticeElement.textContent = error.message;
+    menuNoticeElement.className = "error";
+  } finally {
+    loadingMenus = false;
+  }
+}
+
+// Tambah menu baru.
+menuForm.addEventListener("submit", async event => {
+  event.preventDefault();
+
+  const button = document.getElementById("saveMenuButton");
+  button.disabled = true;
+
+  try {
+    const name = document.getElementById("menuName").value.trim();
+    const price = Number(document.getElementById("menuPrice").value);
+    const stock = Number(document.getElementById("menuStock").value);
+    const category = document.getElementById("menuCategory").value;
+
+    if (!name || !Number.isSafeInteger(price) || price < 0 ||
+        !Number.isSafeInteger(stock) || stock < 0) {
+      throw new Error("Periksa nama, harga, dan stok menu.");
+    }
+    if (!category) {
+      throw new Error("Pilih kategori menu terlebih dahulu.");
+    }
+
+    const formData = new FormData();
+    formData.append("name", name);
+    formData.append("price", String(price));
+    formData.append("stock", String(stock));
+    formData.append("category", category);
+    const image = document.getElementById("menuImage").files[0];
+    if (image) formData.append("image", image);
+
+    const result = await apiRequest("/api/seller/menu", {
+      method: "POST",
+      body: formData
+    });
+
+    menuForm.reset();
+    menuNoticeElement.textContent = result.message;
+    menuNoticeElement.className = "";
+
+    await loadMenus();
+  } catch (error) {
+    menuNoticeElement.textContent = error.message;
+    menuNoticeElement.className = "error";
+  } finally {
+    button.disabled = false;
+  }
+});
+
+
+// Editor varian/tambahan berbentuk formulir: setiap pilihan ditambahkan satu per satu.
+function openMenuOptionEditor(menuId, menuName, initialGroups) {
+  return new Promise(resolve => {
+    const groups = initialGroups.map(group => ({ ...group, options: [...group.options] }));
+    const overlay = document.createElement("div");
+    overlay.className = "option-editor-overlay";
+    overlay.innerHTML = `
+      <section class="option-editor" role="dialog" aria-modal="true" aria-label="Atur varian menu">
+        <header class="option-editor-head">
+          <div><h2>Varian & Tambahan Menu</h2><p>${escapeHTML(menuName)}</p></div>
+          <button type="button" class="option-close" data-close aria-label="Tutup">×</button>
+        </header>
+        <div class="option-create-group">
+          <h3>Buat grup pilihan</h3>
+          <div class="option-create-grid">
+            <label>Nama grup<input data-group-name placeholder="Contoh: Topping"></label>
+            <label>Jenis pilihan<select data-group-type><option value="multiple">Bisa pilih lebih dari satu</option><option value="single">Hanya satu pilihan</option></select></label>
+            <label class="option-required"><input type="checkbox" data-group-required> Wajib dipilih</label>
+          </div>
+          <button type="button" data-add-group>+ Tambah grup</button>
+        </div>
+        <div class="option-groups-list" data-groups-list></div>
+        <footer class="option-editor-foot">
+          <span class="option-editor-message" data-editor-message></span>
+          <button type="button" class="secondary" data-close>Batal</button>
+          <button type="button" data-save> Simpan perubahan </button>
+        </footer>
+      </section>`;
+    document.body.append(overlay);
+    const list = overlay.querySelector("[data-groups-list]");
+    const message = overlay.querySelector("[data-editor-message]");
+    const close = () => { overlay.remove(); resolve(false); };
+
+    function renderGroups() {
+      list.innerHTML = groups.length ? groups.map((group, gi) => `
+        <article class="option-group-card" data-group-index="${gi}">
+          <div class="option-group-title">
+            <div><strong>${escapeHTML(group.group_name)}</strong>
+              <small>${group.selection_type === "single" ? "Pilih satu" : "Bisa pilih beberapa"} · ${group.required ? "Wajib" : "Opsional"}</small>
+            </div>
+            <button type="button" class="danger" data-remove-group="${gi}">Hapus grup</button>
+          </div>
+          <div class="option-item-list">
+            ${group.options.map((option, oi) => `
+              <div class="option-item-row">
+                <span>${escapeHTML(option.option_name)}</span>
+                <strong>${rupiah(option.additional_price)}</strong>
+                <button type="button" class="danger" data-remove-option="${gi}:${oi}" aria-label="Hapus ${escapeHTML(option.option_name)}">Hapus</button>
+              </div>`).join("") || '<p class="muted">Belum ada pilihan. Tambahkan pilihan di bawah.</p>'}
+          </div>
+          <div class="option-add-row">
+            <label>Nama pilihan<input data-option-name placeholder="Contoh: Bakso"></label>
+            <label>Harga tambahan (Rp)<input data-option-price type="number" min="0" step="500" value="0"></label>
+            <button type="button" data-add-option="${gi}">+ Tambahkan</button>
+          </div>
+        </article>`).join("") : '<p class="muted option-empty">Belum ada grup pilihan. Buat grup terlebih dahulu, misalnya “Topping” atau “Tingkat Pedas”.</p>';
+    }
+    renderGroups();
+
+    overlay.addEventListener("click", event => {
+      const target = event.target;
+      if (target === overlay || target.closest("[data-close]")) return close();
+      const addGroup = target.closest("[data-add-group]");
+      if (addGroup) {
+        const nameInput = overlay.querySelector("[data-group-name]");
+        const groupName = nameInput.value.trim();
+        if (!groupName) { message.textContent = "Isi nama grup terlebih dahulu."; return; }
+        if (groups.some(group => group.group_name.toLowerCase() === groupName.toLowerCase())) {
+          message.textContent = "Nama grup tersebut sudah ada."; return;
+        }
+        const type = overlay.querySelector("[data-group-type]").value;
+        const required = overlay.querySelector("[data-group-required]").checked;
+        groups.push({ group_name: groupName, selection_type: type, required,
+          min_select: required ? 1 : 0, max_select: type === "single" ? 1 : 50, options: [] });
+        nameInput.value = "";
+        overlay.querySelector("[data-group-required]").checked = false;
+        message.textContent = "";
+        renderGroups();
+        return;
+      }
+      const addOption = target.closest("[data-add-option]");
+      if (addOption) {
+        const gi = Number(addOption.dataset.addOption);
+        const card = addOption.closest(".option-group-card");
+        const name = card.querySelector("[data-option-name]").value.trim();
+        const price = Number(card.querySelector("[data-option-price]").value);
+        if (!name || !Number.isSafeInteger(price) || price < 0) {
+          message.textContent = "Isi nama pilihan dan harga tambahan yang valid."; return;
+        }
+        if (groups[gi].options.some(option => option.option_name.toLowerCase() === name.toLowerCase())) {
+          message.textContent = "Pilihan tersebut sudah ada di grup ini."; return;
+        }
+        groups[gi].options.push({ option_name: name, additional_price: price });
+        message.textContent = `${name} berhasil ditambahkan.`;
+        renderGroups();
+        return;
+      }
+      const removeGroup = target.closest("[data-remove-group]");
+      if (removeGroup) {
+        groups.splice(Number(removeGroup.dataset.removeGroup), 1);
+        renderGroups(); return;
+      }
+      const removeOption = target.closest("[data-remove-option]");
+      if (removeOption) {
+        const [gi, oi] = removeOption.dataset.removeOption.split(":").map(Number);
+        groups[gi].options.splice(oi, 1);
+        renderGroups();
+      }
+    });
+
+    overlay.querySelector("[data-save]").addEventListener("click", async event => {
+      const button = event.currentTarget;
+      button.disabled = true;
+      message.textContent = "Menyimpan...";
+      try {
+        const result = await apiRequest(`/api/seller/menu/${menuId}/options`, {
+          method: "PUT", body: JSON.stringify({ groups: groups.map(group => ({ ...group, min_select: group.required ? 1 : 0, max_select: group.selection_type === "single" ? 1 : group.options.length })) })
+        });
+        menuNoticeElement.textContent = result.message || "Varian menu berhasil disimpan.";
+        menuNoticeElement.className = "";
+        await loadMenus();
+        overlay.remove();
+        resolve(true);
+      } catch (error) {
+        message.textContent = error.message || "Gagal menyimpan varian.";
+        button.disabled = false;
+      }
+    });
+  });
+}
+
+// Edit, aktifkan/nonaktifkan, atau hapus menu.
+menuListElement.addEventListener("click", async event => {
+  const button = event.target.closest("button[data-menu-action]");
+  if (!button) return;
+
+  const id = button.dataset.id;
+  const action = button.dataset.menuAction;
+  const row = button.closest(".menu-row");
+
+  try {
+    let result;
+
+    if (action === "options") {
+      const menuData = await apiRequest("/api/seller/menu");
+      const selectedMenu = menuData.find(item => String(item.id) === String(id));
+      const groups = (selectedMenu?.option_groups || []).map(group => ({
+        group_name: group.group_name,
+        selection_type: group.selection_type || "multiple",
+        required: Boolean(group.required),
+        min_select: Number(group.min_select || 0),
+        max_select: Number(group.max_select || 1),
+        options: (group.options || []).map(option => ({
+          option_name: option.option_name,
+          additional_price: Number(option.additional_price || 0)
+        }))
+      }));
+      await openMenuOptionEditor(id, selectedMenu?.name || "Menu", groups);
+      return;
+    } else if (action === "save") {
+      const name = row.querySelector('[data-field="name"]').value.trim();
+      const price = Number(row.querySelector('[data-field="price"]').value);
+      const stock = Number(row.querySelector('[data-field="stock"]').value);
+      const category = row.querySelector('[data-field="category"]').value;
+
+      if (!name || !Number.isSafeInteger(price) || price < 0 ||
+          !Number.isSafeInteger(stock) || stock < 0) {
+        throw new Error("Nama, harga, stok, atau data menu tidak valid.");
+      }
+      if (!category) {
+        throw new Error("Pilih kategori menu terlebih dahulu.");
+      }
+
+      const formData = new FormData();
+      formData.append("name", name);
+      formData.append("price", String(price));
+      formData.append("stock", String(stock));
+      formData.append("category", category);
+      const image = row.querySelector('[data-field="image"]').files[0];
+      if (image) formData.append("image", image);
+      result = await apiRequest(`/api/seller/menu/${id}`, {
+        method: "PATCH",
+        body: formData
+      });
+    } else if (action === "toggle") {
+      const currentlyActive = button.dataset.available === "1";
+
+      if (!confirm(currentlyActive
+          ? "Nonaktifkan menu ini?"
+          : "Aktifkan kembali menu ini?")) return;
+
+      result = await apiRequest(`/api/seller/menu/${id}`, {
+        method: "PATCH",
+        body: JSON.stringify({ available: !currentlyActive })
+      });
+    } else if (action === "remove") {
+      if (!confirm("Nonaktifkan menu ini? Riwayat pesanan lama tetap tersimpan.")) return;
+
+      result = await apiRequest(`/api/seller/menu/${id}`, {
+        method: "DELETE"
+      });
+    }
+
+    menuNoticeElement.textContent = result.message;
+    menuNoticeElement.className = "";
+
+    await loadMenus();
+  } catch (error) {
+    menuNoticeElement.textContent = error.message;
+    menuNoticeElement.className = "error";
+  }
+});
+
+document.getElementById("refreshMenuButton")
+  .addEventListener("click", loadMenus);
+
+    let loadingOrders = false;
+    let actionRunning = false;
+    let loggedIn = false;
+    
+    // NOTIFIKASI SUARA DASHBOARD PENJUAL
+    let knownOrderIds = null;
+    let knownOrderStatuses = new Map();
+    let sellerAudioUnlocked = false;
+
+    const sellerNotificationSound =
+      new Audio("/sounds/sound-kantin.mp3");
+
+    sellerNotificationSound.preload = "auto";
+
+    // Mengizinkan audio melalui interaksi pertama di halaman,
+    // tanpa menampilkan tombol aktivasi khusus.
+    async function unlockSellerAudio() {
+      if (sellerAudioUnlocked) return;
+
+      try {
+        sellerNotificationSound.muted = true;
+        await sellerNotificationSound.play();
+        sellerNotificationSound.pause();
+        sellerNotificationSound.currentTime = 0;
+        sellerNotificationSound.muted = false;
+        sellerAudioUnlocked = true;
+      } catch (error) {
+        sellerNotificationSound.muted = false;
+        console.warn("Audio belum bisa diaktifkan:", error);
+      }
+    }
+
+    document.addEventListener("pointerdown", unlockSellerAudio, {
+      once: true
+    });
+
+    document.addEventListener("keydown", unlockSellerAudio, {
+      once: true
+    });
+
+    async function playSellerNotification() {
+      try {
+        sellerNotificationSound.pause();
+        sellerNotificationSound.currentTime = 0;
+        await sellerNotificationSound.play();
+      } catch (error) {
+        console.error(
+          "Suara notifikasi penjual gagal diputar:",
+          error
+        );
+      }
+    }
+
+
+    function renderHistoryOrders(orders) {
+      const target = document.getElementById("historyOrders");
+      const sorted = [...(orders || [])].sort((a,b)=>new Date(b.created_at)-new Date(a.created_at));
+      target.innerHTML = sorted.length ? sorted.map(order=>`
+        <article class="order">
+          <div class="topline"><h3>Pesanan #ORD${String(order.id).padStart(3,"0")}</h3><span class="status">${escapeHTML(statusLabel(order.status))}</span></div>
+          <p><strong>Mahasiswa:</strong> ${escapeHTML(order.student_name||"-")} · <strong>NIM:</strong> ${escapeHTML(order.nim||"-")}</p>
+          <p><strong>Waktu:</strong> ${escapeHTML(order.created_at||"-")}</p>
+          <div class="items">${(order.items||[]).map(item=>`${escapeHTML(item.name)} × ${Number(item.quantity)} — ${rupiah(Number(item.price)*Number(item.quantity))}${(item.options || []).length ? `<br><small>Pilihan: ${item.options.map(option => `${escapeHTML(option.group_name)}: ${escapeHTML(option.option_name)}${Number(option.additional_price) ? ` (+${rupiah(option.additional_price)})` : ""}`).join(", ")}</small>` : ""}`).join("<br>")}</div>
+          <p><strong>Pembayaran:</strong> ${order.payment_method==="qris"?"QRIS":"Cash"}</p>
+          <p><strong>Total:</strong> ${rupiah(order.total)}</p>
+        </article>`).join("") : '<p class="muted">Belum ada riwayat pesanan.</p>';
+    }
+
+    async function loadOrders() {
+      if (loadingOrders || actionRunning || !loggedIn) return;
+
+      loadingOrders = true;
+
+      try {
+        const orders = await apiRequest("/api/seller/orders");
+        renderDashboard(orders);
+        renderHistoryOrders(orders);
+        renderMenuHighlights(dashboardMenus);
+        const activeOrders = orders.filter(order =>
+          ["menunggu", "menyiapkan", "siap"].includes(String(order.status || "").toLowerCase())
+        );
+        // Deteksi pesanan baru tanpa membunyikan notifikasi
+// untuk pesanan yang sudah ada saat dashboard pertama dibuka.
+
+        const currentOrderIds = new Set(
+          orders.map(order => String(order.id))
+        );
+
+        const currentStatuses = new Map(
+          orders.map(order => [
+            String(order.id),
+            String(order.status || "").toLowerCase()
+          ])
+        );
+
+        let notificationMessage = "";
+
+        // Pengambilan pertama hanya menyimpan data awal.
+        if (knownOrderIds !== null) {
+          for (const order of orders) {
+            const id = String(order.id);
+            const status = String(order.status || "").toLowerCase();
+
+            // Pesanan baru masuk.
+            if (!knownOrderIds.has(id)) {
+              notificationMessage =
+                `Pesanan baru masuk: #${order.id}`;
+              break;
+            }
+
+            // Status pesanan berubah menjadi siap/selesai.
+            const previousStatus = knownOrderStatuses.get(id);
+
+            if (
+              previousStatus !== undefined &&
+              previousStatus !== status &&
+              (status === "siap" || status === "selesai")
+            ) {
+              notificationMessage =
+                `Pesanan #${order.id} ${
+                  status === "siap" ? "siap diambil" : "selesai"
+                }!`;
+              break;
+            }
+          }
+        }
+
+        knownOrderIds = currentOrderIds;
+        knownOrderStatuses = currentStatuses;
+
+        if (notificationMessage) {
+          noticeElement.textContent = notificationMessage;
+          noticeElement.className = "";
+          await playSellerNotification();
+        }
+
+        orderCountElement.textContent = `${activeOrders.length} pesanan aktif`;
+
+        if (!activeOrders.length) {
+          ordersElement.innerHTML =
+            '<p class="muted">Belum ada pesanan untuk tenant ini.</p>';
+          noticeElement.textContent = "Daftar pesanan berhasil diperbarui.";
+          noticeElement.className = "";
+          return;
+        }
+
+        ordersElement.innerHTML = activeOrders.map(order => {
+          const items = (order.items || []).map(item => `
+            <div>
+              ${escapeHTML(item.name)}
+              × ${Number(item.quantity)}
+              — ${rupiah(item.price * item.quantity)}
+            </div>
+          `).join("");
+
+          let actionButton = "";
+
+          if (order.equipment === "sendiri" &&
+              order.status === "menunggu") {
+            actionButton = `
+              <button data-action="deliver" data-id="${order.id}">
+                Konfirmasi Penyerahan
+              </button>`;
+          } else if (order.equipment === "kantin" &&
+                     order.status === "menunggu") {
+            actionButton = `
+              <button data-action="preparing" data-id="${order.id}">
+                Proses Pesanan
+              </button>`;
+          } else if (order.equipment === "kantin" &&
+                     order.status === "menyiapkan") {
+            actionButton = `
+              <button data-action="ready" data-id="${order.id}">
+                Siap Diambil
+              </button>`;
+          }
+
+          let returnSection = "";
+
+          if (order.equipment === "kantin") {
+            if (order.return_status === "menunggu" && order.return_id) {
+              returnSection = `
+                <div class="proof">
+                  <strong>Bukti Pengembalian Alat Makan</strong>
+                  <p class="muted">
+                    Periksa foto sebelum menyetujui pengembalian.
+                  </p>
+                  <img
+                    src="/api/seller/returns/${order.return_id}/photo"
+                    alt="Bukti pengembalian pesanan ${order.id}"
+                    loading="lazy">
+                  <button data-action="approve"
+                          data-id="${order.return_id}">
+                    Setujui dan Beri Poin
+                  </button>
+                  <button class="danger"
+                          data-action="reject"
+                          data-id="${order.return_id}">
+                    Tolak Bukti
+                  </button>
+                </div>`;
+            } else if (order.return_status) {
+              returnSection = `
+                <p class="muted">
+                  Status pengembalian:
+                  <strong>${escapeHTML(order.return_status)}</strong>
+                </p>`;
+            } else {
+              returnSection = `
+                <p class="muted">Belum ada bukti pengembalian alat makan.</p>`;
+            }
+          }
+
+          return `
+            <article class="order">
+              <div class="topline">
+                <h3>Pesanan #${Number(order.id)}</h3>
+                <span class="status">
+                  ${escapeHTML(statusLabel(order.status))}
+                </span>
+              </div>
+
+              <p>
+                <strong>Mahasiswa:</strong>
+                ${escapeHTML(order.student_name)}
+              </p>
+              <p>
+                <strong>NIM:</strong> ${escapeHTML(order.nim)}
+              </p>
+              <p>
+                <strong>Waktu:</strong> ${escapeHTML(order.created_at)}
+              </p>
+              <p>
+                <strong>Wadah:</strong>
+                ${order.equipment === "sendiri"
+                  ? "Wadah pribadi"
+                  : "Peralatan kantin"}
+              </p>
+
+              <div class="items">${items || "Detail menu tidak tersedia."}</div>
+
+              <p><strong>Catatan mahasiswa:</strong><br>
+                ${order.notes
+                  ? escapeHTML(order.notes).replace(/\n/g, "<br>")
+                  : '<span class="muted">Tidak ada catatan.</span>'}
+              </p>
+
+              <p><strong>Metode pembayaran:</strong> ${order.payment_method === "qris" ? "QRIS" : "Cash"}</p>
+              ${order.payment_method === "qris"
+                ? (order.payment_proof
+                  ? `<p><strong>Bukti pembayaran:</strong> <a href="${escapeHTML(order.payment_proof)}" target="_blank" rel="noopener">Lihat bukti QRIS</a></p>`
+                  : '<p class="muted">Bukti pembayaran QRIS belum diunggah.</p>')
+                : ""}
+
+              <p class="total">Total: ${rupiah(order.total)}</p>
+              <p class="muted">
+                Poin yang diberikan: ${Number(order.points_awarded || 0)}
+              </p>
+
+              ${actionButton}
+              ${returnSection}
+            </article>`;
+        }).join("");
+
+        if (!notificationMessage) {
+          noticeElement.textContent = "Daftar pesanan berhasil diperbarui.";
+        }
+        noticeElement.className = "";
+      } catch (error) {
+        noticeElement.textContent = error.message;
+        noticeElement.className = "error";
+
+        if (!ordersElement.innerHTML.trim()) {
+          ordersElement.innerHTML =
+            '<p>Pesanan belum dapat dimuat.</p>';
+        }
+      } finally {
+        loadingOrders = false;
+      }
+    }
+
+    ordersElement.addEventListener("click", async event => {
+      const button = event.target.closest("button[data-action]");
+      if (!button || actionRunning) return;
+
+      const action = button.dataset.action;
+      const id = button.dataset.id;
+
+      const messages = {
+        preparing: "Mulai memproses pesanan ini?",
+        ready: "Tandai pesanan ini siap diambil?",
+        deliver: "Konfirmasi pesanan dengan wadah pribadi telah diserahkan?",
+        approve: "Setujui bukti pengembalian dan berikan 5 poin?",
+        reject: "Tolak bukti pengembalian ini?"
+      };
+
+      if (!confirm(messages[action] || "Lanjutkan tindakan ini?")) return;
+
+      const endpoints = {
+        preparing: `/api/seller/orders/${id}/preparing`,
+        ready: `/api/seller/orders/${id}/ready`,
+        deliver: `/api/seller/orders/${id}/deliver`,
+        approve: `/api/seller/returns/${id}/review`,
+        reject: `/api/seller/returns/${id}/review`
+      };
+
+      actionRunning = true;
+      button.disabled = true;
+      noticeElement.textContent = "Memproses tindakan...";
+
+      try {
+        const options = { method: "POST" };
+
+        if (action === "approve" || action === "reject") {
+          options.body = JSON.stringify({ decision: action });
+        }
+
+        const result = await apiRequest(endpoints[action], options);
+
+        noticeElement.textContent = result.message || "Tindakan berhasil.";
+        noticeElement.className = "";
+
+        await loadOrders();
+        await loadMenus();
+      } catch (error) {
+        noticeElement.textContent = error.message;
+        noticeElement.className = "error";
+      } finally {
+        actionRunning = false;
+        button.disabled = false;
+        await loadOrders();
+        await loadMenus();
+      }
+    });
+
+    document.getElementById("refreshButton").addEventListener("click", () => {
+      loadOrders();
+    });
+
+    document.getElementById("logoutButton").addEventListener("click", async () => {
+      try {
+        await apiRequest("/api/seller/logout", { method: "POST" });
+        window.location.replace("/seller-login.html");
+      } catch (error) {
+        noticeElement.textContent = error.message;
+        noticeElement.className = "error";
+      }
+    });
+
+    checkSeller();
+    setInterval(loadOrders, 10000);
+    setInterval(loadMenus, 10000);
+  </script>
+</body>
+</html>

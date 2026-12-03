@@ -1,0 +1,2209 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kantin Harmoni Polteknaker</title>
+    
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+
+    <link rel="stylesheet" href="/style.css">
+    <link rel="stylesheet" href="/professional-ui.css">
+
+    <script src="https://unpkg.com/lucide@latest"></script>
+    
+<style>
+  
+/* ===== POIN SAYA - KANTIN HARMONI ===== */
+.points-page {
+  padding: 22px 24px 26px !important;
+  background: #fff;
+  border-radius: 14px;
+  font-family: Inter, Arial, sans-serif;
+}
+
+.points-page-heading {
+  margin: 0 0 16px;
+}
+
+.points-page-heading h1 {
+  margin: 0 0 4px;
+  color: #171d19;
+  font-size: 23px;
+  line-height: 1.25;
+}
+
+.points-page-heading p {
+  margin: 0;
+  color: #606b63;
+  font-size: 12px;
+  line-height: 1.55;
+}
+
+.points-banner {
+  min-height: 105px;
+  position: relative;
+  display: flex;
+  align-items: center;
+  overflow: hidden;
+  padding: 17px 19px;
+  color: white;
+  border-radius: 10px;
+  background:
+    radial-gradient(circle at 80% 0%, #64bf42 0, transparent 34%),
+    linear-gradient(112deg, #62bd3d, #087e42 49%, #006039);
+}
+
+.points-banner-copy {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.points-banner-label {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.points-star {
+  color: #ffdb36;
+  font-size: 28px;
+  line-height: 1;
+  text-shadow: 0 2px 3px #174c1d55;
+}
+
+.points-banner #totalPoints {
+  color: white;
+  font-size: 27px;
+  font-weight: 800;
+  line-height: 1.2;
+}
+
+.points-gifts {
+  position: absolute;
+  right: 20px;
+  bottom: -13px;
+  display: flex;
+  align-items: end;
+  transform: rotate(-4deg);
+}
+
+.points-gifts span:first-child {
+  font-size: 54px;
+  filter: drop-shadow(0 4px 4px #004a2c55);
+}
+
+.points-gifts span:last-child {
+  position: absolute;
+  right: 56px;
+  top: -15px;
+  font-size: 28px;
+}
+
+.points-section-title {
+  margin: 17px 0 9px;
+  color: #171d19;
+  font-size: 15px;
+  font-weight: 800;
+}
+
+.points-rewards {
+  overflow: hidden;
+  border: 1px solid #edf0ed;
+  border-radius: 11px;
+  box-shadow: 0 3px 12px #152d1b0c;
+}
+
+.points-reward {
+  min-height: 49px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 7px 9px;
+  border-bottom: 1px solid #eef1ee;
+}
+
+.points-reward:last-child {
+  border-bottom: 0;
+}
+
+.points-reward-icon {
+  width: 29px;
+  height: 29px;
+  flex: 0 0 29px;
+  display: grid;
+  place-items: center;
+  border-radius: 9px;
+  font-size: 19px;
+}
+
+.drink-icon { background: #edf1f2; }
+.discount-icon { background: #fff1cc; }
+.food-icon { background: #f4eddf; }
+
+.points-reward-copy {
+  min-width: 0;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.points-reward-copy strong {
+  color: #202820;
+  font-size: 11.5px;
+  font-weight: 750;
+}
+
+.points-reward-copy span {
+  color: #667168;
+  font-size: 10.5px;
+}
+
+.points-redeem {
+  flex: 0 0 auto;
+  padding: 5px 12px;
+  border: 1px solid #168446;
+  border-radius: 7px;
+  background: white;
+  color: #087b3d;
+  font-size: 10.5px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.points-redeem:hover {
+  background: #087b3d;
+  color: white;
+}
+
+.points-redeem:disabled {
+  opacity: .5;
+  cursor: not-allowed;
+}
+
+.points-reward-notice {
+  margin: 9px 0 0;
+  padding: 9px 11px;
+  color: #075d32;
+  background: #eaf6e9;
+  border-radius: 7px;
+  font-size: 12px;
+}
+
+.history-title {
+  margin-top: 17px;
+}
+
+.points-history-list {
+  overflow: hidden;
+}
+
+.points-history-list > * {
+  font-size: 12px;
+}
+
+.points-history-list .point-history-item,
+.points-history-list .history-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 6px;
+  border-bottom: 1px solid #eff1ef;
+}
+
+.points-history-list .muted,
+.points-history-list small {
+  color: #68736c;
+  font-size: 10px;
+}
+
+.points-history-list:empty::after {
+  content: "Belum ada riwayat poin.";
+  display: block;
+  padding: 12px 4px;
+  color: #68736c;
+}
+
+@media (max-width: 700px) {
+  .points-page {
+    padding: 17px 12px 20px !important;
+  }
+
+  .points-page-heading h1 {
+    font-size: 21px;
+  }
+
+  .points-banner {
+    min-height: 100px;
+    padding: 15px;
+  }
+
+  .points-gifts {
+    right: 5px;
+  }
+
+  .points-gifts span:first-child {
+    font-size: 45px;
+  }
+
+  .points-reward {
+    gap: 8px;
+  }
+}
+
+/* ===== PROFIL MAHASISWA - KANTIN HARMONI ===== */
+.profile-page {
+  padding: 22px 24px !important;
+  background: #fff;
+  border-radius: 14px;
+  color: #172019;
+  font-family: "Segoe UI", Arial, sans-serif;
+}
+
+.profile-heading {
+  margin-bottom: 16px;
+}
+
+.profile-heading h1 {
+  margin: 0 0 4px;
+  font-size: 22px;
+  line-height: 1.3;
+  font-weight: 800;
+  color: #151b17;
+}
+
+.profile-heading p {
+  margin: 0;
+  color: #606b63;
+  font-size: 12px;
+}
+
+.profile-card {
+  padding: 14px 12px 15px;
+  background: #fff;
+  border: 1px solid #e8ede9;
+  border-radius: 12px;
+  box-shadow: 0 3px 14px rgba(22, 55, 29, 0.055);
+}
+
+.profile-identity {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  margin-bottom: 17px;
+}
+
+.profile-avatar {
+  display: block;
+  width: 65px;
+  height: 65px;
+  flex: 0 0 65px;
+  overflow: hidden;
+  border-radius: 50%;
+  object-fit: cover;
+  background: #bce6b7;
+}
+
+.profile-identity-info {
+  flex: 1;
+  min-width: 0;
+}
+
+.profile-identity-info h2 {
+  margin: 0 0 5px;
+  color: #172019;
+  font-size: 13px;
+  font-weight: 800;
+}
+
+.profile-identity-info p {
+  margin: 0 0 4px;
+  color: #647068;
+  font-size: 11px;
+  overflow-wrap: anywhere;
+}
+
+.profile-identity-info .profile-email {
+  margin-bottom: 0;
+  font-size: 10px;
+}
+
+.profile-edit-row {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: -18px;
+  margin-bottom: 17px;
+}
+
+.profile-edit-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 31px;
+  padding: 7px 12px;
+  color: #fff;
+  background: linear-gradient(110deg, #18894b, #006b35);
+  border: none;
+  border-radius: 7px;
+  font-size: 10px;
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow: 0 2px 5px rgba(0, 90, 40, 0.12);
+}
+
+.profile-edit-button:hover {
+  background: #005b2e;
+}
+
+.profile-details {
+  display: grid;
+  gap: 12px;
+}
+
+.profile-detail {
+  display: grid;
+  grid-template-columns: 18px minmax(0, 1fr);
+  gap: 9px;
+  align-items: start;
+}
+
+.profile-detail-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 17px;
+  height: 17px;
+  color: #24362a;
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.profile-detail-content {
+  min-width: 0;
+}
+
+.profile-detail-label {
+  margin-bottom: 2px;
+  color: #344037;
+  font-size: 11px;
+  line-height: 1.35;
+}
+
+.profile-detail-value {
+  color: #202b23;
+  font-size: 11px;
+  line-height: 1.45;
+  overflow-wrap: anywhere;
+}
+
+.profile-edit-form {
+  display: none;
+  margin-top: 17px;
+  padding-top: 15px;
+  border-top: 1px solid #e8ede9;
+}
+
+.profile-edit-form.open {
+  display: block;
+}
+
+.profile-edit-form label {
+  display: block;
+  margin: 0 0 5px;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.profile-edit-form input {
+  width: 100%;
+  min-height: 36px;
+  margin-bottom: 12px;
+  padding: 9px 10px;
+  border: 1px solid #dce5de;
+  border-radius: 7px;
+  background: #fff;
+  color: #172019;
+  font-size: 12px;
+  outline: none;
+}
+
+.profile-edit-form input:focus {
+  border-color: #168446;
+  box-shadow: 0 0 0 2px #16844619;
+}
+
+.profile-form-actions {
+  display: flex;
+  gap: 8px;
+}
+
+.profile-form-actions button {
+  padding: 8px 12px;
+  border-radius: 7px;
+  border: 1px solid #168446;
+  font-size: 11px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.profile-save-button {
+  background: #087b3d;
+  color: #fff;
+}
+
+.profile-cancel-button {
+  background: #fff;
+  color: #087b3d;
+}
+
+.profile-message {
+  margin-top: 10px;
+  color: #087b3d;
+  font-size: 11px;
+}
+
+@media (max-width: 700px) {
+  .profile-page {
+    padding: 17px 12px !important;
+  }
+
+  .profile-heading h1 {
+    font-size: 20px;
+  }
+
+  .profile-card {
+    padding: 13px 10px;
+  }
+
+  .profile-avatar {
+    width: 58px;
+    height: 58px;
+    flex-basis: 58px;
+  }
+
+  .profile-details {
+    gap: 13px;
+  }
+}
+  /* Perbaikan layout login Kantin Harmoni */
+  .login-container {
+    display: grid !important;
+    grid-template-columns: 1fr 0.9fr !important;
+    width: min(1120px, calc(100% - 36px)) !important;
+    min-height: 650px !important;
+    margin: 24px auto !important;
+    padding: 0 !important;
+    gap: 0 !important;
+    overflow: hidden !important;
+    background: #ffffff !important;
+    border-radius: 22px !important;
+    box-shadow: 0 12px 40px rgba(0, 50, 25, 0.12) !important;
+  }
+
+  .login-container > .login-hero {
+    display: flex !important;
+    flex-direction: column !important;
+    justify-content: center !important;
+    align-items: flex-start !important;
+    min-height: 600px !important;
+    margin: 0 !important;
+    padding: 42px !important;
+    color: #ffffff !important;
+    background:
+      linear-gradient(135deg, #073d27, #147747) !important;
+  }
+
+  .login-container > .login-hero h1,
+  .login-container > .login-hero p,
+  .login-container > .login-hero .eyebrow {
+    color: #ffffff !important;
+  }
+
+  .login-container > .login-panel {
+    display: flex !important;
+    flex-direction: column !important;
+    justify-content: center !important;
+    min-width: 0 !important;
+    margin: 0 !important;
+    padding: 40px !important;
+    background: #ffffff !important;
+    border: none !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+  }
+
+  .login-panel form {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .login-panel input:not([type="radio"]) {
+    box-sizing: border-box;
+    width: 100%;
+  }
+
+  @media (max-width: 760px) {
+    .login-container {
+      grid-template-columns: 1fr !important;
+      width: calc(100% - 24px) !important;
+    }
+
+    .login-container > .login-hero {
+      min-height: 280px !important;
+      padding: 28px !important;
+    }
+
+    .login-container > .login-panel {
+      padding: 28px 24px !important;
+    }
+  }
+  
+/* Pastikan halaman tersembunyi benar-benar tidak tampil */
+[hidden],
+#shopSection[hidden],
+.login-container[hidden],
+.login-navbar[hidden] {
+  display: none !important;
+}
+
+/* Metode pembayaran dan pratinjau QRIS */
+.payment-method-section { margin: 18px 0; padding: 16px; border: 1px solid #dce8df; border-radius: 14px; background: #fbfdfb; }
+.payment-method-section h3 { margin: 0 0 6px; color: #214b35; font-size: 16px; }
+.payment-method-options { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 12px; }
+.payment-choice { display: flex; align-items: flex-start; gap: 9px; padding: 12px; border: 1px solid #dce8df; border-radius: 10px; background: #fff; cursor: pointer; }
+.payment-choice input { margin-top: 3px; accent-color: #087a48; }
+.payment-choice span { display: flex; flex-direction: column; gap: 4px; }
+.payment-choice small { color: #718176; line-height: 1.4; }
+.qris-preview { margin-top: 14px; padding: 14px; border: 1px dashed #9bb9a4; border-radius: 12px; text-align: center; background: #fff; }
+.qris-preview[hidden] { display: none !important; }
+.qris-preview h3 { margin-bottom: 5px; }
+.qris-preview img { display: block; width: min(240px, 100%); aspect-ratio: 1; object-fit: contain; margin: 12px auto; border: 1px solid #e5e7eb; border-radius: 8px; background: white; }
+.qris-placeholder { max-width: 420px; margin: 12px auto; padding: 14px; color: #6b7280; background: #f3f6f4; border-radius: 8px; line-height: 1.5; }
+.qris-proof-section { margin: 14px auto 0; max-width: 420px; padding: 12px; text-align: left; border: 1px solid #d8e5dc; border-radius: 10px; background: #f8fbf9; }
+.qris-proof-section[hidden] { display: none !important; }
+.qris-proof-section label { display: block; margin-bottom: 8px; }
+.qris-proof-section input[type="file"] { display: block; width: 100%; margin: 8px 0; }
+.qris-proof-section small { display: block; color: #64756a; line-height: 1.45; }
+
+@media (max-width: 520px) { .payment-method-options { grid-template-columns: 1fr; } }
+</style>
+</head>
+<style>
+  
+/* ===== LEADERBOARD KANTIN HARMONI ===== */
+.leaderboard-page {
+  min-height: 100%;
+  padding: 20px 24px 28px !important;
+  background: #fff;
+  border-radius: 13px;
+  color: #18211a;
+  font-family: "Segoe UI", Arial, sans-serif;
+}
+
+.leaderboard-heading {
+  margin-bottom: 16px;
+}
+
+.leaderboard-heading h1 {
+  margin: 0 0 4px;
+  font-size: 22px;
+  line-height: 1.3;
+  font-weight: 800;
+  color: #111812;
+}
+
+.leaderboard-heading p {
+  margin: 0;
+  color: #626c65;
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+.leaderboard-filters {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 7px;
+  margin-bottom: 13px;
+}
+
+.leaderboard-filter {
+  min-height: 32px;
+  padding: 7px 10px;
+  border: 0;
+  border-radius: 8px;
+  background: #edf0f3;
+  color: #202820;
+  font-size: 11px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background .2s, color .2s;
+}
+
+.leaderboard-filter.active {
+  color: white;
+  background: linear-gradient(110deg, #168b49, #006b35);
+  box-shadow: 0 2px 5px #087b3d20;
+}
+
+.leaderboard-list {
+  overflow: hidden;
+  border: 1px solid #edf0ed;
+  border-radius: 11px;
+  background: #fff;
+  box-shadow: 0 3px 12px #1c35220a;
+}
+
+.leaderboard-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 49px;
+  padding: 7px 9px;
+  border-bottom: 1px solid #edf0ed;
+  background: #fff;
+}
+
+.leaderboard-row:last-child {
+  border-bottom: none;
+}
+
+.leaderboard-row.current-user {
+  background: #e6f4e3;
+}
+
+.leaderboard-rank {
+  display: flex;
+  flex: 0 0 27px;
+  width: 27px;
+  align-items: center;
+  justify-content: center;
+  font-size: 22px;
+  line-height: 1;
+}
+
+.leaderboard-rank.medal-gold,
+.leaderboard-rank.medal-silver,
+.leaderboard-rank.medal-bronze {
+  filter: drop-shadow(0 1px 1px #0000000d);
+}
+
+.leaderboard-rank.rank-number {
+  color: #172019;
+  font-size: 12px;
+  font-weight: 800;
+}
+
+.leaderboard-avatar {
+  width: 34px;
+  height: 34px;
+  flex: 0 0 34px;
+  border-radius: 50%;
+  object-fit: cover;
+  background: #e8f3e6;
+}
+
+.leaderboard-user {
+  display: flex;
+  min-width: 0;
+  flex: 1;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.leaderboard-user strong {
+  overflow: hidden;
+  color: #172019;
+  font-size: 11.5px;
+  font-weight: 750;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.leaderboard-user span {
+  color: #626d65;
+  font-size: 10.5px;
+}
+
+@media (min-width: 900px) {
+  .leaderboard-page {
+    padding: 24px 28px !important;
+  }
+}
+
+@media (max-width: 700px) {
+  .leaderboard-page {
+    padding: 17px 12px 20px !important;
+  }
+
+  .leaderboard-heading h1 {
+    font-size: 20px;
+  }
+
+  .leaderboard-row {
+    gap: 8px;
+    padding: 8px 7px;
+  }
+}
+/* ===== KANTIN HARMONI: LOGIN / REGISTER ===== */
+
+body:has(.login-container) {
+  font-family: "Inter", Arial, sans-serif;
+  background: #eef5ef;
+}
+
+.login-navbar {
+  display: none !important;
+}
+
+.login-container {
+  width: min(1000px, calc(100% - 32px)) !important;
+  min-height: 548px !important;
+  margin: 42px auto !important;
+  padding: 0 !important;
+  display: grid !important;
+  grid-template-columns: 1fr 1.04fr !important;
+  gap: 0 !important;
+  overflow: hidden !important;
+  border-radius: 15px !important;
+  background: #fff !important;
+  box-shadow: 0 18px 55px rgba(17, 65, 39, .13) !important;
+}
+
+/* Panel kiri */
+.login-container > .login-hero {
+  position: relative !important;
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: flex-start !important;
+  justify-content: flex-start !important;
+  min-width: 0 !important;
+  min-height: 548px !important;
+  margin: 0 !important;
+  padding: 78px 30px 28px !important;
+  overflow: hidden !important;
+  color: #fff !important;
+  border-radius: 0 !important;
+  
+background:
+  linear-gradient(
+    180deg,
+    rgba(0, 40, 23, 0.18),
+    rgba(0, 35, 20, 0.48)
+  ),
+  url("/images/login-food.png") center / cover no-repeat !important;
+}
+
+.login-container > .login-hero::after {
+  display: none !important;
+}
+
+.login-brand {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  margin-bottom: 18px;
+  color: #fff;
+  font-size: 23px;
+  font-weight: 800;
+  letter-spacing: -.9px;
+}
+
+.login-brand-icon {
+  font-size: 27px;
+}
+
+.login-intro h1 {
+  max-width: 390px;
+  margin: 0 0 20px;
+  color: #fff !important;
+  font-size: clamp(25px, 3vw, 32px) !important;
+  font-weight: 800 !important;
+  line-height: 1.35 !important;
+  letter-spacing: -.9px !important;
+}
+
+.login-benefits {
+  display: grid;
+  gap: 13px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.login-benefits li {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: #fff;
+  font-size: 12px;
+  font-weight: 500;
+}
+
+.benefit-check {
+  display: inline-grid;
+  width: 18px;
+  height: 18px;
+  flex: 0 0 18px;
+  place-items: center;
+  color: #087943;
+  background: #fff;
+  border-radius: 50%;
+  font-size: 12px;
+  font-weight: 800;
+}
+
+/* Panel kanan */
+.login-container > #loginSection.login-panel {
+  box-sizing: border-box !important;
+  min-width: 0 !important;
+  width: 100% !important;
+  margin: 0 !important;
+  padding: 35px 42px 26px !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  background: #fff !important;
+}
+
+.auth-tabs {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 3px;
+  margin-bottom: 24px;
+  padding: 4px;
+  border-radius: 10px;
+  background: #f0f2f4;
+}
+
+.auth-tab {
+  min-height: 38px;
+  color: #26312c;
+  background: transparent;
+  border: 1px solid transparent;
+  border-radius: 8px;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.auth-tab.active {
+  color: #075b35;
+  background: #fff;
+  border-color: #e1e6e3;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, .04);
+}
+
+.login-container #authTitle {
+  margin: 0 0 3px;
+  color: #101713;
+  font-size: 19px;
+  font-weight: 800;
+  letter-spacing: -.55px;
+}
+
+.login-container .auth-description {
+  margin: 0 0 22px;
+  color: #68746e;
+  font-size: 11px;
+  line-height: 1.6;
+}
+
+.login-container #loginForm,
+.login-container #registerForm {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  margin: 0;
+}
+
+.login-container #loginForm[hidden],
+.login-container #registerForm[hidden],
+.login-container [hidden] {
+  display: none !important;
+}
+
+.login-container #loginForm > label,
+.login-container #registerForm > label {
+  margin: 13px 0 7px;
+  color: #17211b;
+  font-size: 11px;
+  font-weight: 650;
+}
+
+.auth-input-wrap {
+  position: relative;
+  display: flex;
+  align-items: center;
+  min-width: 0;
+}
+
+.login-container .auth-input-wrap input,
+.login-container #registerForm > input {
+  box-sizing: border-box;
+  width: 100%;
+  min-width: 0;
+  min-height: 43px;
+  padding: 11px 13px;
+  color: #17211b;
+  background: #fff;
+  border: 1px solid #dce3e7;
+  border-radius: 9px;
+  outline: none;
+  font-family: inherit;
+  font-size: 11px;
+}
+
+.login-container .auth-input-wrap input {
+  padding-left: 34px;
+}
+
+.login-container .auth-input-wrap input:has(+ .password-toggle) {
+  padding-right: 40px;
+}
+
+.login-container .auth-input-wrap input:focus,
+.login-container #registerForm > input:focus {
+  border-color: #15804b;
+  box-shadow: 0 0 0 3px rgba(21, 128, 75, .09);
+}
+
+.auth-input-icon {
+  position: absolute;
+  left: 12px;
+  z-index: 1;
+  color: #738078;
+  font-size: 15px;
+  pointer-events: none;
+}
+
+.password-toggle {
+  position: absolute;
+  right: 8px;
+  display: grid;
+  width: 28px;
+  height: 28px;
+  place-items: center;
+  color: #69766e;
+  background: transparent;
+  border: 0;
+  border-radius: 6px;
+  font-size: 15px;
+}
+
+.password-toggle:hover {
+  background: #f1f5f2;
+}
+
+.input-hint {
+  margin-top: 5px;
+  color: #7c8780;
+  font-size: 9px;
+  text-align: center;
+}
+
+.auth-options {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin: 13px 0 17px;
+}
+
+.remember-option {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: #29342d;
+  font-size: 10px;
+}
+
+.remember-option input {
+  width: 13px;
+  height: 13px;
+  margin: 0;
+  accent-color: #087943;
+}
+
+.text-link {
+  padding: 0;
+  color: #087943;
+  background: transparent;
+  border: 0;
+  font-size: 10px;
+  font-weight: 650;
+  text-decoration: none;
+}
+
+.text-link:hover {
+  text-decoration: underline;
+}
+
+.login-container #loginForm .auth-submit,
+.login-container #registerForm .auth-submit {
+  width: 100%;
+  min-height: 43px;
+  margin: 0;
+  color: #fff;
+  background: #087943;
+  border: 0;
+  border-radius: 9px;
+  box-shadow: 0 4px 9px rgba(8, 121, 67, .12);
+  font-family: inherit;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.login-container #loginForm .auth-submit:hover,
+.login-container #registerForm .auth-submit:hover {
+  background: #066537;
+}
+
+.login-container #loginMessage {
+  min-height: 14px;
+  margin: 9px 0;
+  color: #087943;
+  font-size: 10px;
+}
+
+.auth-footer {
+  margin-top: 14px;
+  color: #4f5b53;
+  font-size: 10px;
+  text-align: center;
+}
+
+.auth-divider {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 12px 0;
+  color: #78827c;
+  font-size: 10px;
+}
+
+.auth-divider::before,
+.auth-divider::after {
+  content: "";
+  height: 1px;
+  flex: 1;
+  background: #e4e8e5;
+}
+
+.google-signin {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  width: 100%;
+  min-height: 40px;
+  color: #202820;
+  background: #f0f2f4;
+  border: 1px solid #edf0f1;
+  border-radius: 9px;
+  font-family: inherit;
+  font-size: 10px;
+  font-weight: 600;
+}
+
+.google-signin:hover {
+  background: #e7ebee;
+}
+
+.google-g {
+  color: #4285f4;
+  font-size: 18px;
+  font-weight: 800;
+}
+
+@media (max-width: 760px) {
+  .login-container {
+    width: min(480px, calc(100% - 22px)) !important;
+    grid-template-columns: 1fr !important;
+    margin: 16px auto !important;
+  }
+
+  .login-container > .login-hero {
+    min-height: 300px !important;
+    padding: 28px 24px !important;
+    background-position: center 65% !important;
+  }
+
+  .login-intro h1 {
+    max-width: 360px;
+    font-size: 25px !important;
+  }
+
+  .login-container > #loginSection.login-panel {
+    padding: 26px 24px !important;
+  }
+}
+
+/* ===== PERBAIKAN FORM LOGIN ===== */
+
+.login-container > #loginSection {
+  min-width: 0 !important;
+  box-sizing: border-box !important;
+  padding: 36px !important;
+  background: #fff !important;
+}
+
+.login-container #loginForm input:not([type="checkbox"]),
+.login-container #registerForm input:not([type="checkbox"]) {
+  box-sizing: border-box !important;
+  width: 100% !important;
+  height: 44px !important;
+  min-height: 44px !important;
+  padding: 0 14px !important;
+  color: #202820 !important;
+  background: #fff !important;
+  border: 1px solid #dce4df !important;
+  border-radius: 9px !important;
+  box-shadow: none !important;
+}
+
+.login-container .auth-input-wrap {
+  position: relative !important;
+  display: flex !important;
+  align-items: center !important;
+  width: 100% !important;
+  min-width: 0 !important;
+}
+
+.login-container .auth-input-icon {
+  position: absolute !important;
+  left: 12px !important;
+  top: 50% !important;
+  transform: translateY(-50%) !important;
+  width: 16px !important;
+  height: 16px !important;
+  color: #748178 !important;
+  background: transparent !important;
+  pointer-events: none !important;
+}
+
+.login-container .auth-input-wrap input {
+  padding-left: 36px !important;
+  padding-right: 42px !important;
+}
+
+.login-container button.password-toggle {
+  position: absolute !important;
+  right: 6px !important;
+  top: 50% !important;
+  transform: translateY(-50%) !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  width: 30px !important;
+  min-width: 30px !important;
+  height: 30px !important;
+  min-height: 30px !important;
+  padding: 0 !important;
+  margin: 0 !important;
+  color: #65736a !important;
+  background: transparent !important;
+  border: 0 !important;
+  border-radius: 6px !important;
+  box-shadow: none !important;
+}
+
+.login-container .auth-options {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  gap: 12px !important;
+  width: 100% !important;
+  margin: 14px 0 18px !important;
+}
+
+.login-container .remember-option {
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 6px !important;
+  white-space: nowrap !important;
+}
+
+.login-container .remember-option input[type="checkbox"] {
+  appearance: auto !important;
+  width: 14px !important;
+  min-width: 14px !important;
+  height: 14px !important;
+  min-height: 14px !important;
+  margin: 0 !important;
+  padding: 0 !important;
+}
+
+.login-container #forgotPasswordButton {
+  width: auto !important;
+  min-width: 0 !important;
+  height: auto !important;
+  min-height: 0 !important;
+  padding: 0 !important;
+  color: #087943 !important;
+  background: transparent !important;
+  border: 0 !important;
+  box-shadow: none !important;
+}
+
+.login-container #loginForm button[type="submit"],
+.login-container #registerForm button[type="submit"] {
+  width: 100% !important;
+  min-height: 43px !important;
+  padding: 12px !important;
+  color: #fff !important;
+  background: #087943 !important;
+  border: 0 !important;
+  border-radius: 9px !important;
+  box-shadow: none !important;
+}
+
+.login-container #googleSignInButton {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 9px !important;
+  width: 100% !important;
+  min-height: 40px !important;
+  padding: 10px !important;
+  color: #202820 !important;
+  background: #f0f2f4 !important;
+  border: 1px solid #edf0f1 !important;
+  border-radius: 9px !important;
+  box-shadow: none !important;
+}
+
+/* Hilangkan ikon dekoratif di dalam input login */
+#loginForm .auth-input-wrap::before,
+#loginForm .auth-input-wrap::after,
+#registerForm .auth-input-wrap::before,
+#registerForm .auth-input-wrap::after {
+  content: none !important;
+  display: none !important;
+  background-image: none !important;
+}
+
+#loginForm .auth-input-wrap > i,
+#loginForm .auth-input-wrap > svg,
+#registerForm .auth-input-wrap > i,
+#registerForm .auth-input-wrap > svg,
+#loginForm .auth-input-icon,
+#registerForm .auth-input-icon {
+  display: none !important;
+}
+
+#loginForm .auth-input-wrap input,
+#registerForm .auth-input-wrap input {
+  background-image: none !important;
+}
+
+/* Galeri pilihan avatar profil */
+.avatar-picker { margin: 4px 0 15px; }
+.avatar-categories { display:flex; flex-wrap:wrap; gap:7px; margin:8px 0 10px; }
+.avatar-category { border:1px solid #dce5de; border-radius:8px; padding:7px 12px; background:#fff; color:#334238; font-size:11px; font-weight:700; cursor:pointer; }
+.avatar-category.active { color:#fff; background:#087b3d; border-color:#087b3d; }
+.avatar-options { display:grid; grid-template-columns:repeat(6,minmax(0,1fr)); gap:7px; }
+.avatar-option { display:grid; place-items:center; min-width:0; aspect-ratio:1; border:1px solid #e1e9e3; border-radius:10px; background:#f8fbf8; font-size:25px; cursor:pointer; }
+.avatar-option:hover { border-color:#168446; background:#eff8ef; }
+.avatar-option.selected { border:2px solid #087b3d; background:#eaf6e9; box-shadow:0 0 0 2px #087b3d18; }
+.profile-avatar .avatar-photo, .profile-avatar-image { width:100%; height:100%; display:block; object-fit:cover; border-radius:50%; }
+.avatar-emoji { display:grid; width:100%; height:100%; place-items:center; font-size:34px; line-height:1; }
+.leaderboard-avatar { display:grid; place-items:center; overflow:hidden; flex:0 0 34px; }
+.leaderboard-avatar .avatar-photo { width:100%; height:100%; object-fit:cover; border-radius:50%; }
+.leaderboard-avatar .avatar-emoji { font-size:22px; }
+.leaderboard-avatar svg { width:20px; height:20px; }
+@media (max-width:700px) { .avatar-options { grid-template-columns:repeat(5,minmax(0,1fr)); } }
+
+</style>
+</head>
+<body>
+
+  <!-- HEADER LOGIN -->
+  <header class="navbar login-navbar">
+    <a class="brand" href="/">🌿 Kantin Harmoni Polteknaker</a>
+    <span class="tagline">Pesan mudah, kurangi sampah</span>
+  </header>
+
+  <!-- LOGIN DAN PENDAFTARAN -->
+ 
+<!-- LOGIN DAN PENDAFTARAN -->
+<main class="login-container">
+
+  
+<!-- PANEL KIRI: BRANDING -->
+<section class="hero login-hero">
+  <div class="login-intro">
+    <p class="login-tagline">
+      Pesan makan dengan mudah, dukung kantin kampus, nikmati setiap momen.
+    </p>
+  </div>
+
+  <ul class="login-benefits">
+    <li>
+      <span class="benefit-check">✓</span>
+      <span>Praktis dan cepat</span>
+    </li>
+    <li>
+      <span class="benefit-check">✓</span>
+      <span>Beragam pilihan menu</span>
+    </li>
+    <li>
+      <span class="benefit-check">✓</span>
+      <span>Riwayat pesanan tersimpan</span>
+    </li>
+    <li>
+      <span class="benefit-check">✓</span>
+      <span>Kumpulkan poin dan raih hadiah</span>
+    </li>
+  </ul>
+</section>
+
+  <!-- PANEL KANAN: LOGIN DAN REGISTER -->
+  <section id="loginSection" class="panel login-panel">
+
+    <div class="auth-tabs">
+      <button
+        id="authLoginTab"
+        class="auth-tab active"
+        type="button">
+        Login
+      </button>
+
+      <button
+        id="authRegisterTab"
+        class="auth-tab"
+        type="button">
+        Daftar
+      </button>
+    </div>
+
+    <h2 id="authTitle">Login Mahasiswa</h2>
+
+    <p id="authDescription" class="auth-description">
+      Masuk menggunakan NIM dan password akunmu.
+    </p>
+
+    <!-- FORM LOGIN -->
+    <form id="loginForm">
+
+      
+<label for="loginNim">NIM / Username</label>
+
+<div class="auth-input-wrap">
+  <span class="auth-input-icon" aria-hidden="true">♙</span>
+  <input
+    id="loginNim"
+    name="nim"
+    required
+    maxlength="30"
+    autocomplete="username"
+    placeholder="Masukkan NIM atau username">
+</div>
+
+      <small class="input-hint">Contoh: 220101001</small>
+
+      <label for="loginPassword">Password</label>
+
+      <div class="auth-input-wrap">
+        <span class="auth-input-icon" aria-hidden="true">♙</span>
+        <input
+          id="loginPassword"
+          name="password"
+          type="password"
+          required
+          autocomplete="current-password"
+          placeholder="Password">
+
+        <button
+          class="password-toggle"
+          type="button"
+          data-password-target="loginPassword"
+          aria-label="Tampilkan password">
+          ◉
+        </button>
+      </div>
+
+      <div class="auth-options">
+        <label class="remember-option">
+          <input id="rememberMe" type="checkbox">
+          <span>Ingat saya</span>
+        </label>
+
+        <button
+          id="forgotPasswordButton"
+          class="text-link"
+          type="button">
+          Lupa password?
+        </button>
+      </div>
+
+      <button class="auth-submit" type="submit">
+        Masuk
+      </button>
+
+    </form>
+
+    
+<!-- FORM PENDAFTARAN AKUN -->
+<form id="registerForm" hidden>
+  <label for="nama">Nama lengkap</label>
+  <input
+    id="nama"
+    name="nama"
+    required
+    maxlength="100"
+    autocomplete="name"
+    placeholder="Nama lengkap">
+
+  <label for="registerUserType">Jenis pengguna</label>
+  <select id="registerUserType" name="userType" required>
+    <option value="">Pilih jenis pengguna</option>
+    <option value="mahasiswa">Mahasiswa</option>
+    <option value="dosen">Dosen</option>
+    <option value="tendik">Tenaga kependidikan</option>
+    <option value="umum">Tamu / Umum</option>
+  </select>
+
+  <div id="studentNimField" hidden>
+    <label for="registerNim">NIM</label>
+    <input id="registerNim" name="nim" maxlength="30"
+      autocomplete="username" placeholder="Masukkan NIM">
+  </div>
+
+  <div id="otherUsernameField">
+    <label for="registerUsername">Username</label>
+    <input id="registerUsername" name="username" minlength="3"
+      maxlength="30" pattern="[a-zA-Z0-9_.]+" autocomplete="username"
+      placeholder="Buat username">
+  </div>
+
+  <label for="registerPassword">Buat password</label>
+  <div class="auth-input-wrap">
+    <input id="registerPassword" name="password" type="password"
+      required minlength="8" maxlength="72" autocomplete="new-password"
+      placeholder="Minimal 8 karakter">
+    <button class="password-toggle" type="button"
+      data-password-target="registerPassword"
+      aria-label="Tampilkan password">◉</button>
+  </div>
+
+  <div id="confirmPasswordField">
+    <label for="confirmPassword">Konfirmasi password</label>
+    <div class="auth-input-wrap">
+      <input id="confirmPassword" name="confirmPassword" type="password"
+        minlength="8" maxlength="72" autocomplete="new-password"
+        placeholder="Ulangi password">
+      <button class="password-toggle" type="button"
+        data-password-target="confirmPassword"
+        aria-label="Tampilkan password">◉</button>
+    </div>
+  </div>
+
+  <button class="auth-submit" type="submit">
+    Daftar sekarang
+  </button>
+</form>
+
+    <p id="loginMessage" role="status" aria-live="polite"></p>
+
+    <div id="authSwitch" class="auth-footer">
+      Belum punya akun?
+      <button id="showRegisterButton" class="text-link" type="button">
+        Daftar sekarang
+      </button>
+    </div>
+
+    <div id="registerSwitch" class="auth-footer" hidden>
+      Sudah punya akun?
+      <button id="showLoginButton" class="text-link" type="button">
+        Masuk di sini
+      </button>
+    </div>
+
+  </section>
+</main>
+
+  <!-- APLIKASI SETELAH LOGIN -->
+  <div id="shopSection" class="app-shell" hidden>
+
+    
+<header class="app-header">
+  <a class="brand" href="/" aria-label="Kantin Harmoni">
+    <span class="brand-icon">
+      <i data-lucide="sprout"></i>
+    </span>
+    <span>KantinHarmoni</span>
+  </a>
+
+
+
+  <div class="header-actions">
+    <button
+      class="notification-button"
+      type="button"
+      aria-label="Notifikasi"
+      title="Notifikasi"
+    >
+      <i data-lucide="bell"></i>
+    </button>
+
+    <div class="header-profile">
+      <div class="avatar" id="headerStudentAvatar" aria-label="Foto profil mahasiswa">
+        <i data-lucide="user-round"></i>
+      </div>
+
+      <div class="profile-text">
+        <strong id="studentName">Mahasiswa</strong>
+        <span id="studentInfo">Mahasiswa</span>
+      </div>
+      <button type="button" id="studentLogoutButton" class="student-logout-button" title="Keluar dari akun">Keluar</button>
+
+
+    </div>
+  </div>
+</header>
+
+    <div class="app-layout">
+
+      <!-- SIDEBAR -->
+      <aside class="sidebar">
+        
+
+<nav class="sidebar-nav" aria-label="Navigasi utama">
+  <a class="nav-item active" href="#equipmentPanel">
+    <span class="nav-icon">
+      <i data-lucide="house"></i>
+    </span>
+    <span>Beranda</span>
+  </a>
+
+  <a class="nav-item" href="#historyPanel">
+    <span class="nav-icon">
+      <i data-lucide="clipboard-list"></i>
+    </span>
+    <span>Riwayat Pesanan</span>
+  </a>
+
+  <a class="nav-item" href="#pointsPanel">
+    <span class="nav-icon">
+      <i data-lucide="star"></i>
+    </span>
+    <span>Poin Saya</span>
+  </a>
+
+  <a class="nav-item" href="#profilePanel">
+    <span class="nav-icon">
+      <i data-lucide="user-round"></i>
+    </span>
+    <span>Profil</span>
+  </a>
+
+  <a class="nav-item" href="#leaderboardPanel">
+    <span class="nav-icon">
+      <i data-lucide="trophy"></i>
+    </span>
+    <span>Leaderboard</span>
+  </a>
+
+
+</nav>
+
+        <div class="sidebar-bottom">
+          <div class="sidebar-illustration" aria-hidden="true">🌱</div>
+          <p>Makan enak,<br>lingkungan tetap hijau.</p>
+
+        </div>
+      </aside>
+
+      <!-- KONTEN UTAMA -->
+      <main class="dashboard">
+
+        <section id="studentProfile" class="profile-strip">
+          <span class="eyebrow">SELAMAT DATANG DI KANTIN HARMONI POLTEKNAKER</span>
+          <p>Pesan makanan dengan praktis dan dukung pengurangan sampah.</p>
+        </section>
+        
+
+
+
+<section id="pointsPanel" class="panel account-panel points-page" hidden>
+  <header class="points-page-heading">
+    <h1>Poin Saya</h1>
+    <p>Kumpulkan poin dari setiap transaksi dan tukarkan dengan hadiah menarik.</p>
+  </header>
+
+  <div class="points-banner">
+    <div class="points-banner-copy">
+      <span class="points-banner-label">
+        <span class="points-star">★</span>
+        Total Poin
+      </span>
+      <strong id="totalPoints">0 poin</strong>
+    </div>
+
+    <div class="points-gifts" aria-hidden="true">
+      <span>🎁</span>
+      <span>🎀</span>
+    </div>
+  </div>
+
+  <h2 class="points-section-title">Tukar Poin</h2>
+
+  <div class="points-rewards">
+    <article class="points-reward">
+      <span class="points-reward-icon drink-icon">🥤</span>
+      <div class="points-reward-copy">
+        <strong>Minuman Gratis</strong>
+        <span>500 poin</span>
+      </div>
+      <button class="points-redeem" type="button"
+        data-reward="Minuman Gratis" data-cost="500">
+        Tukar
+      </button>
+    </article>
+
+    <article class="points-reward">
+      <span class="points-reward-icon discount-icon">🌟</span>
+      <div class="points-reward-copy">
+        <strong>Diskon 50%</strong>
+        <span>1.000 poin</span>
+      </div>
+      <button class="points-redeem" type="button"
+        data-reward="Diskon 50%" data-cost="1000">
+        Tukar
+      </button>
+    </article>
+
+    <article class="points-reward">
+      <span class="points-reward-icon food-icon">🍛</span>
+      <div class="points-reward-copy">
+        <strong>Makanan Gratis</strong>
+        <span>2.000 poin</span>
+      </div>
+      <button class="points-redeem" type="button"
+        data-reward="Makanan Gratis" data-cost="2000">
+        Tukar
+      </button>
+    </article>
+  </div>
+
+  <p id="pointsRewardNotice"
+     class="points-reward-notice"
+     role="status" hidden></p>
+
+  <h2 class="points-section-title history-title">
+    Riwayat Poin
+  </h2>
+
+  <div id="pointsHistory" class="points-history-list">
+    Memuat riwayat poin...
+  </div>
+</section>
+
+
+<section id="profilePanel" class="panel account-panel profile-page" hidden>
+  <header class="profile-heading">
+    <h1>Profil Saya</h1>
+    <p>Kelola informasi akun dan data pribadi.</p>
+  </header>
+
+  <div class="profile-card">
+    <div class="profile-identity">
+      <div
+  id="profileAvatar"
+  class="profile-avatar"
+  role="img"
+  aria-label="Ikon profil pengguna"
+>
+  <i data-lucide="user-round"></i>
+</div>
+
+      <div class="profile-identity-info">
+        <h2 id="profileName">Budi Santoso</h2>
+        <p id="profileNim">NIM 220101001</p>
+        <p id="profileEmail" class="profile-email">
+          budi@mail.university.ac.id
+        </p>
+      </div>
+    </div>
+
+    <div class="profile-edit-row">
+      <button
+        type="button"
+        id="profileEditButton"
+        class="profile-edit-button"
+      >
+        ✎ &nbsp; Edit Profil
+      </button>
+    </div>
+
+    <div class="profile-details">
+      <div class="profile-detail">
+        <span class="profile-detail-icon">♙</span>
+        <div class="profile-detail-content">
+          <div class="profile-detail-label">Nama Lengkap</div>
+          <div class="profile-detail-value" id="profileDetailName">
+            Budi Santoso
+          </div>
+        </div>
+      </div>
+
+      <div class="profile-detail">
+        <span class="profile-detail-icon">♧</span>
+        <div class="profile-detail-content">
+          <div class="profile-detail-label">Program Studi</div>
+          <div class="profile-detail-value" id="profileStudy">
+            Informatika
+          </div>
+        </div>
+      </div>
+
+      <div class="profile-detail">
+        <span class="profile-detail-icon">♙</span>
+        <div class="profile-detail-content">
+          <div class="profile-detail-label">Kelas</div>
+          <div class="profile-detail-value" id="profileClass">
+            IF-3A
+          </div>
+        </div>
+      </div>
+
+      <div class="profile-detail">
+        <span class="profile-detail-icon">✉</span>
+        <div class="profile-detail-content">
+          <div class="profile-detail-label">NIM</div>
+          <div class="profile-detail-value" id="profileDetailNim">
+            220101001
+          </div>
+        </div>
+      </div>
+
+      <div class="profile-detail">
+        <span class="profile-detail-icon">✉</span>
+        <div class="profile-detail-content">
+          <div class="profile-detail-label">Email</div>
+          <div class="profile-detail-value" id="profileDetailEmail">
+            budi@mail.university.ac.id
+          </div>
+        </div>
+      </div>
+
+      <div class="profile-detail">
+        <span class="profile-detail-icon">◷</span>
+        <div class="profile-detail-content">
+          <div class="profile-detail-label">Tanggal Bergabung</div>
+          <div class="profile-detail-value" id="profileJoinDate">
+            10 Okt 2024
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <form id="profileEditForm" class="profile-edit-form">
+
+    <label for="editProfileName">Nama Lengkap</label>
+    <input
+        id="editProfileName"
+        type="text"
+        maxlength="100"
+        required
+    >
+
+    <label for="editProfileEmail">Email</label>
+    <input
+        id="editProfileEmail"
+        type="email"
+        required
+    >
+
+    <label for="editProfileProdi">Program Studi</label>
+    <input
+        id="editProfileProdi"
+        type="text"
+        maxlength="100"
+        placeholder="Masukkan program studi"
+    >
+
+    <label for="editProfileKelas">Kelas</label>
+    <input
+        id="editProfileKelas"
+        type="text"
+        maxlength="50"
+        placeholder="Contoh: 3A K3"
+    >
+
+    <label for="editProfilePhoto">Unggah Foto Profil</label>
+    <input
+        id="editProfilePhoto"
+        type="file"
+        accept="image/jpeg,image/png,image/webp"
+    >
+    <small>Format JPG, PNG, atau WebP. Maksimal 5 MB.</small>
+
+    <label>Pilih Avatar</label>
+    <input
+        id="editProfileAvatar"
+        type="hidden"
+        value="🐱"
+    >
+
+    <div class="avatar-picker">
+        <div
+            id="avatarCategories"
+            class="avatar-categories"
+            aria-label="Kategori avatar"
+        ></div>
+
+        <div
+            id="avatarOptions"
+            class="avatar-options"
+            aria-label="Pilihan avatar"
+        ></div>
+
+        <small>
+            Pilih salah satu ikon. Jika mengunggah foto,
+            foto akan digunakan sebagai avatar.
+        </small>
+    </div>
+
+    <div class="profile-form-actions">
+
+        <button
+            type="submit"
+            class="profile-save-button"
+        >
+            Simpan
+        </button>
+
+        <button
+            type="button"
+            id="profileCancelButton"
+            class="profile-cancel-button"
+        >
+            Batal
+        </button>
+
+    </div>
+
+</form>
+  </div>
+</section>
+
+
+<section id="leaderboardPanel" class="panel account-panel leaderboard-page" hidden>
+  <header class="leaderboard-heading">
+    <h1>Leaderboard</h1>
+    <p>Mahasiswa dengan poin terbanyak bulan ini.</p>
+  </header>
+
+  <div class="leaderboard-filters">
+    <button type="button" class="leaderboard-filter active" data-period="month">
+      Bulan Ini
+    </button>
+    <button type="button" class="leaderboard-filter" data-period="all">
+      Semua Waktu
+    </button>
+  </div>
+
+  <div id="leaderboardList" class="leaderboard-list">
+    <article class="leaderboard-row">
+      <div class="leaderboard-rank medal-gold">🥇</div>
+      <img class="leaderboard-avatar"
+        src="https://api.dicebear.com/9.x/avataaars/svg?seed=Andi"
+        alt="Avatar Andi Pratama">
+      <div class="leaderboard-user">
+        <strong>Andi Pratama</strong>
+        <span>2.450 poin</span>
+      </div>
+    </article>
+
+    <article class="leaderboard-row">
+      <div class="leaderboard-rank medal-silver">🥈</div>
+      <img class="leaderboard-avatar"
+        src="https://api.dicebear.com/9.x/avataaars/svg?seed=Siti"
+        alt="Avatar Siti Rahma">
+      <div class="leaderboard-user">
+        <strong>Siti Rahma</strong>
+        <span>2.320 poin</span>
+      </div>
+    </article>
+
+    <article class="leaderboard-row current-user">
+      <div class="leaderboard-rank medal-bronze">🥉</div>
+      <img class="leaderboard-avatar"
+        src="https://api.dicebear.com/9.x/avataaars/svg?seed=Budi"
+        alt="Avatar Budi Santoso">
+      <div class="leaderboard-user">
+        <strong>Budi Santoso</strong>
+        <span>1.250 poin</span>
+      </div>
+    </article>
+
+    <article class="leaderboard-row">
+      <div class="leaderboard-rank rank-number">4</div>
+      <img class="leaderboard-avatar"
+        src="https://api.dicebear.com/9.x/avataaars/svg?seed=Devi"
+        alt="Avatar Dewi Lestari">
+      <div class="leaderboard-user">
+        <strong>Dewi Lestari</strong>
+        <span>1.120 poin</span>
+      </div>
+    </article>
+
+    <article class="leaderboard-row">
+      <div class="leaderboard-rank rank-number">5</div>
+      <img class="leaderboard-avatar"
+        src="https://api.dicebear.com/9.x/avataaars/svg?seed=Raka"
+        alt="Avatar Raka Wijaya">
+      <div class="leaderboard-user">
+        <strong>Raka Wijaya</strong>
+        <span>980 poin</span>
+      </div>
+    </article>
+  </div>
+</section>
+
+<div class="dashboard-grid">
+
+  <!-- KOLOM UTAMA -->
+  <div class="main-column">
+
+    <!-- BANNER UTAMA DASHBOARD -->
+    <section id="dashboardHero" class="dashboard-hero">
+      <div class="dashboard-hero-content">
+        <span class="dashboard-hero-label">
+          KANTIN HARMONI POLTEKNAKER
+        </span>
+
+        <h1>Makan Enak,<br>Kampus Lebih Hijau</h1>
+
+        <p>
+          Dukung kantin kampus, nikmati menu favoritmu
+          dengan cara yang lebih praktis.
+        </p>
+      </div>
+    </section>
+            
+            <section id="menuPanel" class="panel menu-panel">
+              <div class="section-heading">
+                <div>
+                  <h2>Menu makanan</h2>
+                  <p class="muted">Pilih menu favoritmu dan tambahkan ke keranjang.</p>
+                </div>
+              </div>
+
+              
+<div class="category-filters" aria-label="Filter kategori menu">
+  <button type="button" class="category-filter active"
+    data-category="semua">
+    <span class="category-icon" aria-hidden="true">🍱</span>
+    <span>Semua</span>
+  </button>
+
+  <button type="button" class="category-filter"
+    data-category="makanan">
+    <span class="category-icon" aria-hidden="true">🍛</span>
+    <span>Makanan Berat</span>
+  </button>
+
+  <button type="button" class="category-filter"
+    data-category="camilan">
+    <span class="category-icon" aria-hidden="true">🍟</span>
+    <span>Camilan</span>
+  </button>
+
+  <button type="button" class="category-filter"
+    data-category="minuman">
+    <span class="category-icon" aria-hidden="true">🥤</span>
+    <span>Minuman</span>
+  </button>
+
+  <button type="button" class="category-filter"
+    data-category="sehat">
+    <span class="category-icon" aria-hidden="true">🥗</span>
+    <span>Makanan Sehat</span>
+  </button>
+</div>
+
+              <div id="menuList" class="menu-grid">Memuat menu...</div>
+
+              <p id="menuEmpty" class="menu-empty" hidden>
+                Menu tidak ditemukan. Coba kata kunci atau kategori lain.
+              </p>
+            </section>
+
+            
+
+          </div>
+          
+
+<!-- KOLOM KANAN: KERANJANG -->
+<aside id="cartSidebar" class="cart-sidebar">
+
+  <section id="cartPanel" class="panel cart-panel">
+    <div class="cart-heading">
+      <h2>Keranjang Pesanan</h2>
+      <span id="cartCount" class="cart-count">0 item</span>
+    </div>
+<section id="equipmentPanel" class="panel equipment-panel">
+              <h2>Pilihan peralatan makan</h2>
+              <p class="muted">Pilih sesuai peralatan yang kamu gunakan.</p>
+
+              <div class="equipment-options">
+                <label class="choice">
+                  <input type="radio" name="equipment"
+                    value="sendiri" checked>
+                  <span class="choice-content">
+                    <span class="choice-icon" aria-hidden="true">
+                      <svg viewBox="0 0 48 48" fill="none"
+                        stroke="currentColor" stroke-width="1.8"
+                        stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M15 17h18l-2 23H17z"/>
+                        <path d="M13 17h22"/>
+                        <path d="M19 12h10l2 5H17z"/>
+                        <path d="M24 12V5"/>
+                        <path d="M24 9c-6 0-9-3-9-6 5 0 9 2 9 6Z"/>
+                        <path d="M24 8c0-4 3-6 8-6 0 4-3 6-8 6Z"/>
+                      </svg>
+                    </span>
+                    <span class="choice-text">
+                      <strong>Wadah pribadi</strong>
+                      <small>Menggunakan tempat makan atau tumbler pribadi.</small>
+                    </span>
+                  </span>
+                </label>
+
+                <label class="choice">
+                  <input type="radio" name="equipment" value="kantin">
+                  <span class="choice-content">
+                    <span class="choice-icon" aria-hidden="true">
+                      <svg viewBox="0 0 48 48" fill="none"
+                        stroke="currentColor" stroke-width="1.8"
+                        stroke-linecap="round" stroke-linejoin="round">
+                        <circle cx="23" cy="25" r="13"/>
+                        <circle cx="23" cy="25" r="8"/>
+                        <path d="M7 8v10M3 8v6c0 3 8 3 8 0V8M7 18v22"/>
+                        <path d="M39 8c-4 4-5 9-5 13h5V40M39 8v13"/>
+                      </svg>
+                    </span>
+                    <span class="choice-text">
+                      <strong>Peralatan kantin</strong>
+                      <small>Menggunakan piring atau gelas kantin dan mengembalikannya setelah digunakan.</small>
+                    </span>
+                  </span>
+                </label>
+              </div>
+
+              <div class="payment-method-section">
+                <h3>Metode pembayaran</h3>
+                <p class="muted">Pilih cara pembayaran untuk pesananmu.</p>
+                <div class="payment-method-options">
+                  <label class="payment-choice">
+                    <input type="radio" name="paymentMethod" value="cash" checked>
+                    <span><strong>Cash</strong><small>Bayar langsung ke tenant saat mengambil pesanan.</small></span>
+                  </label>
+                  <label class="payment-choice">
+                    <input type="radio" name="paymentMethod" value="qris">
+                    <span><strong>QRIS</strong><small>Scan QRIS milik tenant yang kamu pilih.</small></span>
+                  </label>
+                </div>
+                <div id="qrisPreview" class="qris-preview" hidden>
+                  <h3>QRIS pembayaran</h3>
+                  <p id="qrisTenantName">QRIS tenant yang dipilih</p>
+                  <img id="qrisImage" alt="QRIS tenant" hidden>
+                  <p id="qrisPlaceholder" class="qris-placeholder">QRIS tenant belum diunggah. Admin perlu menambahkan gambar QRIS tenant ini agar pelanggan dapat melakukan pemindaian.</p>
+                  <small>Pastikan nama tenant dan nominal pembayaran sesuai sebelum melakukan pembayaran.</small>
+                  <div id="qrisProofSection" class="qris-proof-section">
+                    <label for="qrisPaymentProof"><strong>Unggah bukti pembayaran <span aria-hidden="true">*</span></strong></label>
+                    <input id="qrisPaymentProof" type="file" accept="image/png,image/jpeg,image/webp" required>
+                    <small>Wajib untuk pembayaran QRIS. Format JPG, PNG, atau WebP, maksimal 5 MB.</small>
+                  </div>
+                </div>
+              </div>
+
+              <button id="orderButton" type="button" class="order-button">
+                Buat pesanan
+              </button>
+              <p id="orderMessage" role="status" aria-live="polite"></p>
+            </section>
+    <div id="cartList">Belum ada makanan dipilih.</div>
+
+    <textarea
+      id="cartNote"
+      class="cart-note"
+      placeholder="Catatan untuk penjual (opsional)"
+      rows="3"
+    ></textarea>
+
+    <div class="cart-summary">
+      <div class="cart-summary-row">
+        <span>Subtotal</span>
+        <strong id="cartSubtotal">Rp0</strong>
+      </div>
+
+      <div class="cart-summary-total">
+        <span>Total</span>
+        <strong id="cartTotal">Rp0</strong>
+      </div>
+    </div>
+  </section>
+
+</aside>
+
+<!-- HALAMAN RIWAYAT PESANAN -->
+<section id="historyPanel" class="panel history-panel" hidden>
+  <div class="history-page-header">
+  <div>
+    <h1>Riwayat Pesanan</h1>
+    <p>Lihat semua pesananmu di sini.</p>
+  </div>
+</div>
+
+<div class="history-filters" role="group" aria-label="Filter status pesanan">
+  <button type="button" class="history-filter active"
+    data-history-filter="semua">Semua</button>
+
+  <button type="button" class="history-filter"
+    data-history-filter="diproses">Diproses</button>
+
+  <button type="button" class="history-filter"
+    data-history-filter="siap-diambil">Siap Diambil</button>
+
+  <button type="button" class="history-filter"
+    data-history-filter="selesai">Selesai</button>
+
+  <button type="button" class="history-filter"
+    data-history-filter="dibatalkan">Dibatalkan</button>
+</div>
+
+<div id="historyList" aria-live="polite">
+  <div class="history-empty">
+    <strong>Belum ada pesanan</strong>
+    <p>Pesanan yang kamu buat akan muncul di sini.</p>
+  </div>
+</div>
+</section>
+
+</div>
+</main>
+</div>
+</div>
+</div>
+
+<footer class="app-footer">
+  K3 2024 Kelompok 3/Gerald-Gohan-Nadia-Sheila-Nazwa-Berlian
+</footer>
+
+<script src="app.js?v=5"></script>
+</body>
+</html>

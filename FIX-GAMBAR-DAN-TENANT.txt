@@ -1,0 +1,21 @@
+PERBAIKAN KANTINHIJAU — VERSI PEMBARUAN
+
+Perubahan:
+1. Menghapus proses otomatis yang sebelumnya menambahkan tenant contoh "Tenant 1" sampai "Tenant 8".
+2. Endpoint daftar tenant hanya menampilkan tenant aktif ID 1–8 dan mengecualikan nama placeholder.
+3. Foto menu dan foto profil yang disimpan pada folder uploads disalin juga ke public/uploads agar dapat dilayani sebagai aset statis pada deployment.
+4. Menambahkan fallback foto bawaan untuk menu Seblak Original dan Seblak Ceker.
+5. Foto pada riwayat pesanan tetap menggunakan image_url menu dan fallback berdasarkan nama makanan.
+
+Cara memasang:
+1. Backup repository dan database kantin.db yang sekarang.
+2. Ekstrak ZIP ini.
+3. Upload SELURUH ISI ZIP ke ROOT repository GitHub yang terhubung ke Vercel, bukan folder di dalam repository.
+4. Timpa file yang sama, lalu commit perubahan.
+5. Tunggu deployment Production selesai.
+6. Buka domain Production dan tekan Ctrl+Shift+R.
+
+Catatan:
+- Jangan menghapus kantin.db.
+- Jangan mengunggah .env atau node_modules.
+- Foto yang diunggah pengguna saat aplikasi berjalan di Vercel serverless tidak dijamin tersimpan permanen. Foto bawaan yang disertakan dalam public/uploads tersedia sebagai aset deployment.

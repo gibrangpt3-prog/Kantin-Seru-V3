@@ -1,0 +1,46 @@
+KANTIN SERU V2 — PAKET REPOSITORY BARU
+
+STRUKTUR
+- api/[...path].js       adapter endpoint API untuk Vercel
+- public/                halaman, CSS, JavaScript, gambar, suara, dan aset awal
+- server.js              aplikasi Express
+- kantin.db              database awal aplikasi (WAJIB ikut terunggah)
+- package.json           dependensi dan versi Node.js
+- vercel.json            konfigurasi fungsi Vercel
+
+PENTING SEBELUM UPLOAD
+1. Buat repository GitHub baru dan sebaiknya pilih PRIVATE karena paket menyertakan database awal.
+2. Ekstrak ZIP ini.
+3. Buka folder hasil ekstrak, lalu unggah SELURUH ISI folder ke ROOT repository, bukan folder pembungkusnya.
+4. Pastikan file kantin.db ikut terunggah. .gitignore paket ini sudah mengizinkan kantin.db.
+5. Jangan unggah file .env atau memasukkan rahasia/password ke repository.
+6. Jangan menghapus folder public atau api.
+
+PENGATURAN VERCEL
+- Import repository GitHub yang baru.
+- Root Directory: ./
+- Framework Preset: Other
+- Build Command: kosongkan / None
+- Output Directory: kosongkan / gunakan default. Jangan mengubahnya ke folder lain.
+- Install Command: npm install (default boleh digunakan)
+- Node.js: 22.x (sesuai package.json)
+
+ENVIRONMENT VARIABLES
+Tambahkan pada Vercel Project Settings > Environment Variables:
+- SESSION_SECRET: string acak rahasia minimal 32 karakter
+- NODE_ENV: production
+- ADMIN_KEY: string acak rahasia
+
+Buat nilai SESSION_SECRET dan ADMIN_KEY sendiri. Jangan menaruh nilainya di GitHub atau mengirimkannya di chat. Terapkan untuk Production, lalu redeploy.
+
+PENGUJIAN SETELAH DEPLOY
+- Buka domain Vercel: halaman utama harus tampil.
+- Buka /images/nasi-uduk.png: gambar menu harus tampil.
+- Buka /images/tenant/tenant-1.png: logo tenant harus tampil.
+- Buka /api/health: endpoint harus memberi respons JSON sehat.
+
+CATATAN DATA
+Paket ini menggunakan kantin.db sebagai database awal dan berisi data aplikasi yang sudah ada di file tersebut. Simpan repository sebagai PRIVATE jika data di dalam database bukan data publik.
+
+BATASAN VERCEL
+Aplikasi ini masih menggunakan SQLite dan penyimpanan file runtime di /tmp untuk demo. Pada Vercel, /tmp bersifat sementara dan dapat berbeda antar-instance. Data pesanan, sesi, dan foto unggahan saat aplikasi berjalan tidak dijamin tersimpan permanen. Untuk operasional kampus sungguhan, pindahkan database ke layanan persisten dan foto unggahan ke object storage.

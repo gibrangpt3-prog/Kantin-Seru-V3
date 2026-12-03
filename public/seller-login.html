@@ -1,0 +1,167 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Login Penjual | KantinHijau</title>
+
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 20px;
+      font-family: Arial, sans-serif;
+      background: #f0f7f1;
+    }
+
+    .login-card {
+      width: 100%;
+      max-width: 400px;
+      padding: 32px;
+      background: white;
+      border-radius: 18px;
+      box-shadow: 0 8px 30px rgba(0, 0, 0, 0.08);
+    }
+
+    h1 {
+      margin-bottom: 8px;
+      color: #187545;
+      text-align: center;
+    }
+
+    .subtitle {
+      margin-bottom: 28px;
+      color: #666;
+      text-align: center;
+    }
+
+    label {
+      display: block;
+      margin: 16px 0 8px;
+      font-weight: bold;
+    }
+
+    input {
+      width: 100%;
+      padding: 12px;
+      border: 1px solid #d5ded7;
+      border-radius: 9px;
+      font-size: 15px;
+    }
+
+    button {
+      width: 100%;
+      margin-top: 24px;
+      padding: 13px;
+      border: none;
+      border-radius: 9px;
+      background: #187545;
+      color: white;
+      font-size: 16px;
+      font-weight: bold;
+      cursor: pointer;
+    }
+
+    button:disabled {
+      opacity: 0.6;
+      cursor: wait;
+    }
+
+    #message {
+      margin-top: 16px;
+      color: #c62828;
+      text-align: center;
+    }
+  </style>
+</head>
+
+<body>
+  <main class="login-card">
+    <h1>KantinHijau</h1>
+    <p class="subtitle">Login Dashboard Penjual</p>
+
+    <form id="sellerLoginForm">
+      <label for="username">Username</label>
+      <input
+        type="text"
+        id="username"
+        name="username"
+        autocomplete="username"
+        required
+      >
+
+      <label for="password">Password</label>
+      <input
+        type="password"
+        id="password"
+        name="password"
+        autocomplete="current-password"
+        required
+      >
+
+      <button type="submit" id="loginButton">
+        Masuk ke Dashboard
+      </button>
+
+      <p id="message" role="alert"></p>
+    </form>
+  </main>
+
+  
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+  const form = document.getElementById("sellerLoginForm");
+  const button = document.getElementById("loginButton");
+  const message = document.getElementById("message");
+
+  form.addEventListener("submit", async function (event) {
+    event.preventDefault();
+
+    const username = document.getElementById("username").value.trim();
+    const password = document.getElementById("password").value;
+
+    button.disabled = true;
+    button.textContent = "Memeriksa akun...";
+    message.style.color = "#555";
+    message.textContent = "Sedang memeriksa akun...";
+
+    try {
+      const response = await fetch("/api/seller/login", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json"
+        },
+        credentials: "same-origin",
+        body: JSON.stringify({ username, password })
+      });
+
+      const data = await response.json();
+
+      if (!response.ok) {
+        throw new Error(data.error || "Login gagal.");
+      }
+
+      message.style.color = "#187545";
+      message.textContent = "Login berhasil. Membuka dashboard...";
+
+      window.location.assign("/seller-dashboard.html");
+    } catch (error) {
+      message.style.color = "#c62828";
+      message.textContent = error.message || "Terjadi kesalahan saat login.";
+
+      button.disabled = false;
+      button.textContent = "Masuk ke Dashboard";
+    }
+  });
+});
+</script>
+</body>
+</html>

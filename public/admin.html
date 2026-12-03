@@ -1,0 +1,379 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dashboard Penjual | KantinHijau</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    .admin-row {
+      border: 1px solid #e2e9df;
+      padding: 16px;
+      border-radius: 12px;
+      margin: 12px 0;
+      overflow-wrap: anywhere;
+    }
+    .admin-row button { margin: 5px 5px 0 0; }
+    .proof-preview {
+      display: block;
+      max-width: 100%;
+      max-height: 280px;
+      margin: 12px 0;
+    }
+    .status { font-size: 14px; color: #637267; }
+  </style>
+</head>
+<body>
+  <header class="navbar">
+    <a class="brand" href="/">🌿 KantinHijau</a>
+    <span class="tagline">Dashboard Penjual</span>
+  </header>
+
+  <main class="container">
+    <section class="panel">
+      <h1>Dashboard Penjual</h1>
+      <p class="muted">
+        Lihat pesanan masuk dan konfirmasi pesanan.
+      </p>
+
+      <label for="adminKey">Kunci akses admin</label>
+      <input id="adminKey" type="password"
+        autocomplete="current-password"
+        placeholder="Masukkan kunci admin">
+
+      <button id="loadButton" type="button">Muat pesanan</button>
+      <button id="csvButton" type="button" class="button-secondary">
+        Unduh laporan CSV
+      </button>
+
+      <p id="status" role="status" aria-live="polite"></p>
+    </section>
+
+    <section class="panel">
+      <h2>Daftar pesanan</h2>
+      <div id="orders">Masukkan kunci admin untuk memuat data.</div>
+    </section>
+  </main>
+
+  <script>
+    const $ = id => document.getElementById(id);
+
+    let knownOrderIds = new Set();
+    let firstLoad = true;
+    let audioContext = null;
+
+    async function adminApi(url, options = {}) {
+      const response = await fetch(url, {
+        ...options,
+        headers: {
+          "x-admin-key": $("adminKey").value.trim(),
+          ...(options.body
+            ? { "Content-Type": "application/json" }
+            : {}),
+          ...options.headers
+        }
+      });
+
+      const data = await response.json();
+
+      if (!response.ok) {
+        throw new Error(data.error || "Permintaan gagal.");
+      }
+
+      return data;
+    }
+
+    function addText(parent, tag, text, className = "") {
+      const element = document.createElement(tag);
+      element.textContent = text;
+
+      if (className) element.className = className;
+
+      parent.append(element);
+      return element;
+    }
+
+    function playNotification() {
+      try {
+        const AudioContextClass =
+          window.AudioContext || window.webkitAudioContext;
+
+        if (!AudioContextClass) return;
+
+        if (!audioContext) {
+          audioContext = new AudioContextClass();
+        }
+
+        if (audioContext.state === "suspended") {
+          audioContext.resume();
+        }
+
+        const oscillator = audioContext.createOscillator();
+        const gain = audioContext.createGain();
+        const now = audioContext.currentTime;
+
+        oscillator.type = "sine";
+        oscillator.frequency.setValueAtTime(880, now);
+        oscillator.frequency.setValueAtTime(1174, now + 0.15);
+
+        gain.gain.setValueAtTime(0.001, now);
+        gain.gain.exponentialRampToValueAtTime(0.15, now + 0.04);
+        gain.gain.setValueAtTime(0.15, now + 0.2);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.4);
+
+        oscillator.connect(gain);
+        gain.connect(audioContext.destination);
+
+        oscillator.start(now);
+        oscillator.stop(now + 0.41);
+      } catch (error) {
+        console.warn("Suara notifikasi tidak tersedia:", error);
+      }
+    }
+
+    async function loadOrders(silent = false) {
+      if (!silent) {
+        $("status").textContent = "Memuat pesanan...";
+      }
+
+      try {
+        const orders = await adminApi("/api/admin/orders");
+
+        const currentIds = new Set(
+          orders.map(order => String(order.id))
+        );
+
+        const hasNewOrder = orders.some(
+          order => !knownOrderIds.has(String(order.id))
+        );
+
+        if (!firstLoad && hasNewOrder) {
+          playNotification();
+          $("status").textContent = "Ada pesanan baru masuk!";
+        }
+
+        knownOrderIds = currentIds;
+        firstLoad = false;
+
+        if (silent) return;
+
+        $("orders").replaceChildren();
+
+        if (!orders.length) {
+          $("orders").textContent = "Belum ada pesanan.";
+          $("status").textContent = "Data berhasil dimuat.";
+          return;
+        }
+
+        orders.forEach(order => {
+          const card = document.createElement("article");
+          card.className = "admin-row";
+
+          addText(
+            card,
+            "h3",
+            `Pesanan #${order.id} — ${order.student_name}`
+          );
+
+          addText(
+            card,
+            "p",
+            `Tenant: ${order.tenant_name || "Tenant 1"}`
+          );
+
+          addText(card, "p", `NIM: ${order.nim}`);
+
+          addText(
+            card,
+            "p",
+            `Total: Rp${Number(order.total).toLocaleString("id-ID")}`
+          );
+
+          addText(
+            card,
+            "p",
+            `Peralatan: ${
+              order.equipment === "sendiri"
+                ? "Wadah pribadi"
+                : "Peralatan kantin"
+            }`
+          );
+
+          addText(card, "p", `Status pesanan: ${order.status}`);
+
+          addText(
+            card,
+            "p",
+            `Poin diberikan: ${order.points_awarded}`
+          );
+
+          if (order.status === "menunggu") {
+            const readyButton = document.createElement("button");
+            readyButton.textContent = "Tandai pesanan siap";
+
+            readyButton.addEventListener("click", async () => {
+              try {
+                const result = await adminApi(
+                  `/api/admin/orders/${order.id}/ready`,
+                  { method: "POST" }
+                );
+
+                $("status").textContent = result.message;
+                await loadOrders();
+              } catch (error) {
+                $("status").textContent = error.message;
+              }
+            });
+
+            card.append(readyButton);
+          }
+
+          if (order.equipment === "kantin") {
+            addText(
+              card,
+              "p",
+              `Status pengembalian: ${
+                order.return_status || "belum ada bukti"
+              }`
+            );
+
+            if (
+              order.return_id &&
+              order.return_status === "menunggu"
+            ) {
+              const previewButton = document.createElement("button");
+              previewButton.className = "button-secondary";
+              previewButton.textContent = "Lihat foto bukti";
+
+              previewButton.addEventListener("click", async () => {
+                try {
+                  const response = await fetch(
+                    `/api/admin/returns/${order.return_id}/photo`,
+                    {
+                      headers: {
+                        "x-admin-key": $("adminKey").value.trim()
+                      }
+                    }
+                  );
+
+                  if (!response.ok) {
+                    throw new Error("Foto tidak dapat dibuka.");
+                  }
+
+                  const blob = await response.blob();
+                  const url = URL.createObjectURL(blob);
+                  const image = document.createElement("img");
+
+                  image.src = url;
+                  image.alt = "Bukti pengembalian peralatan kantin";
+                  image.className = "proof-preview";
+
+                  const oldImage = card.querySelector("img");
+
+                  if (oldImage) {
+                    URL.revokeObjectURL(oldImage.src);
+                    oldImage.remove();
+                  }
+
+                  card.append(image);
+                } catch (error) {
+                  $("status").textContent = error.message;
+                }
+              });
+
+              card.append(previewButton);
+
+              for (const decision of ["approve", "reject"]) {
+                const button = document.createElement("button");
+
+                button.textContent =
+                  decision === "approve"
+                    ? "Setujui dan beri 5 poin"
+                    : "Tolak bukti";
+
+                if (decision === "reject") {
+                  button.className = "button-secondary";
+                }
+
+                button.addEventListener("click", async () => {
+                  try {
+                    const result = await adminApi(
+                      `/api/admin/returns/${order.return_id}/review`,
+                      {
+                        method: "POST",
+                        body: JSON.stringify({ decision })
+                      }
+                    );
+
+                    $("status").textContent = result.message;
+                    await loadOrders();
+                  } catch (error) {
+                    $("status").textContent = error.message;
+                  }
+                });
+
+                card.append(button);
+              }
+            }
+          }
+
+          $("orders").append(card);
+        });
+
+        $("status").textContent =
+          `${orders.length} pesanan berhasil dimuat.`;
+      } catch (error) {
+        if (!silent) {
+          $("status").textContent = error.message;
+        }
+      }
+    }
+
+    async function downloadOrdersCSV() {
+      try {
+        const response = await fetch(
+          "/api/admin/export/orders.csv",
+          {
+            headers: {
+              "x-admin-key": $("adminKey").value.trim()
+            }
+          }
+        );
+
+        if (!response.ok) {
+          throw new Error(
+            response.status === 401
+              ? "Kunci admin salah atau belum diatur."
+              : "Gagal mengunduh laporan."
+          );
+        }
+
+        const blob = await response.blob();
+        const url = URL.createObjectURL(blob);
+        const link = document.createElement("a");
+
+        link.href = url;
+        link.download = "laporan-pesanan-kantinhijau.csv";
+        document.body.appendChild(link);
+        link.click();
+        link.remove();
+
+        setTimeout(() => URL.revokeObjectURL(url), 1000);
+      } catch (error) {
+        alert(error.message);
+      }
+    }
+
+    $("loadButton").addEventListener("click", () => loadOrders());
+    $("csvButton").addEventListener("click", downloadOrdersCSV);
+
+    // Periksa pesanan baru setiap 8 detik selama halaman terbuka.
+    setInterval(() => {
+      if ($("adminKey").value.trim() && !document.hidden) {
+        loadOrders(true);
+      }
+    }, 8000);
+  </script>
+</body>
+</html>

@@ -1,0 +1,359 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Poin Saya | Kantin Harmoni</title>
+<style>
+:root {
+  --green: #087b3d;
+  --green-dark: #075a31;
+  --green-light: #eaf5e9;
+  --text: #17221b;
+  --muted: #68736c;
+  --border: #e7ece8;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: #f3f7f2;
+  color: var(--text);
+  font: 13px "Segoe UI", Arial, sans-serif;
+}
+button { font: inherit; cursor: pointer; }
+.app {
+  width: min(1180px, calc(100% - 24px));
+  min-height: 100vh;
+  margin: auto;
+  padding: 12px 0;
+}
+.page-label {
+  display: inline-block;
+  margin: 0 0 10px;
+  padding: 7px 14px;
+  color: white;
+  background: #087b3d;
+  border-radius: 20px;
+  font-size: 13px;
+  font-weight: 700;
+}
+.layout {
+  display: grid;
+  grid-template-columns: 190px minmax(0, 1fr);
+  min-height: 650px;
+  overflow: hidden;
+  background: white;
+  border-radius: 16px;
+  box-shadow: 0 5px 24px #23452b0d;
+}
+.sidebar {
+  padding: 18px 12px;
+  border-right: 1px solid var(--border);
+  background: #fff;
+}
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  margin: 0 3px 30px;
+  color: var(--green-dark);
+  font-size: 15px;
+  font-weight: 800;
+  letter-spacing: -.5px;
+}
+.brand-leaf { font-size: 23px; }
+.nav {
+  display: grid;
+  gap: 7px;
+}
+.nav a {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  min-height: 38px;
+  padding: 9px 10px;
+  color: #27352c;
+  text-decoration: none;
+  border-radius: 8px;
+  font-size: 12px;
+  font-weight: 600;
+}
+.nav a.active {
+  color: #fff;
+  background: linear-gradient(110deg, #158a49, #006b35);
+  box-shadow: 0 3px 8px #087b3d24;
+}
+.nav-icon {
+  width: 15px;
+  text-align: center;
+  font-size: 15px;
+}
+.logout {
+  margin-top: 95px;
+  color: #df2828 !important;
+}
+.main { min-width: 0; padding: 20px 24px 26px; }
+.heading { margin-bottom: 17px; }
+.heading h1 { margin: 0 0 4px; font-size: 21px; }
+.heading p {
+  margin: 0;
+  color: var(--muted);
+  font-size: 12px;
+}
+.points-banner {
+  position: relative;
+  min-height: 105px;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  padding: 20px;
+  color: #fff;
+  border-radius: 11px;
+  background:
+    radial-gradient(circle at 80% 0%, #74c65c 0, transparent 31%),
+    linear-gradient(115deg, #5bbd3d 0%, #078444 47%, #006139 100%);
+}
+.points-banner::before {
+  content: "🎁";
+  position: absolute;
+  right: 24px;
+  bottom: -10px;
+  font-size: 65px;
+  filter: drop-shadow(0 5px 4px #004d3033);
+  transform: rotate(-7deg);
+}
+.points-banner::after {
+  content: "🎀";
+  position: absolute;
+  right: 86px;
+  top: 14px;
+  font-size: 30px;
+  opacity: .9;
+}
+.points-info { position: relative; z-index: 1; }
+.points-label {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  margin-bottom: 1px;
+  font-size: 12px;
+  font-weight: 650;
+}
+.star { font-size: 27px; }
+.points-total { font-size: 27px; line-height: 1.2; font-weight: 800; }
+.section-title { margin: 18px 0 10px; font-size: 16px; }
+.reward-list {
+  overflow: hidden;
+  border: 1px solid #edf0ed;
+  border-radius: 11px;
+  box-shadow: 0 3px 12px #203d2510;
+}
+.reward {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 50px;
+  padding: 7px 10px;
+  border-bottom: 1px solid #f0f2f0;
+}
+.reward:last-child { border-bottom: 0; }
+.reward-icon {
+  display: grid;
+  flex: 0 0 30px;
+  width: 30px;
+  height: 30px;
+  place-items: center;
+  border-radius: 9px;
+  background: #fff4d8;
+  font-size: 20px;
+}
+.reward-icon.drink { background: #f0f3f4; }
+.reward-icon.food { background: #f5efdf; }
+.reward-info { flex: 1; min-width: 0; }
+.reward-name { margin-bottom: 2px; font-size: 12px; font-weight: 750; }
+.reward-cost { color: var(--muted); font-size: 11px; }
+.redeem {
+  flex: 0 0 auto;
+  padding: 5px 13px;
+  color: var(--green);
+  background: #fff;
+  border: 1px solid #19894a;
+  border-radius: 7px;
+  font-weight: 700;
+  font-size: 11px;
+}
+.redeem:hover { color: #fff; background: var(--green); }
+.redeem:disabled { opacity: .45; cursor: not-allowed; }
+.history {
+  overflow: hidden;
+  border-radius: 10px;
+}
+.history-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 9px 8px;
+  border-bottom: 1px solid #f0f2f0;
+}
+.history-icon {
+  display: grid;
+  flex: 0 0 28px;
+  width: 28px;
+  height: 28px;
+  place-items: center;
+  color: #16823e;
+  background: #e4f4e5;
+  border-radius: 50%;
+  font-size: 17px;
+  font-weight: 800;
+}
+.history-info { flex: 1; min-width: 0; }
+.history-points {
+  margin-bottom: 3px;
+  color: #087b3d;
+  font-weight: 800;
+}
+.history-ref { color: var(--muted); font-size: 10px; }
+.history-date { align-self: flex-start; color: var(--muted); font-size: 10px; white-space: nowrap; }
+.notice {
+  display: none;
+  margin-top: 10px;
+  padding: 9px 11px;
+  background: var(--green-light);
+  border-radius: 8px;
+  color: var(--green-dark);
+  font-size: 12px;
+}
+@media (min-width: 900px) {
+  .app { padding-top: 15px; }
+  .layout { grid-template-columns: 210px minmax(0, 1fr); }
+  .main { padding: 24px 30px; }
+}
+@media (max-width: 600px) {
+  .app { width: calc(100% - 12px); padding-top: 7px; }
+  .layout { grid-template-columns: 1fr; }
+  .sidebar { padding: 12px; border-right: 0; border-bottom: 1px solid var(--border); }
+  .brand { margin-bottom: 12px; }
+  .nav { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 5px; }
+  .nav a { justify-content: center; gap: 5px; padding: 8px 4px; font-size: 10px; }
+  .nav-icon { display: none; }
+  .logout { margin-top: 0; }
+  .main { padding: 17px 12px; }
+  .points-banner { min-height: 100px; padding: 16px; }
+  .points-banner::before { right: 8px; font-size: 54px; }
+  .points-banner::after { right: 60px; }
+  .history-date { font-size: 9px; }
+}
+</style>
+</head>
+<body>
+<div class="app">
+  <div class="page-label">5. Poin Saya</div>
+  <div class="layout">
+    <aside class="sidebar">
+      <div class="brand"><span class="brand-leaf">🌿</span>Kantin Harmoni</div>
+      <nav class="nav">
+        <a href="/"><span class="nav-icon">⌂</span>Beranda</a>
+        <a href="/"><span class="nav-icon">♧</span>Menu Kantin</a>
+        <a href="/"><span class="nav-icon">▣</span>Riwayat Pesanan</a>
+        <a href="poin-saya.html" class="active"><span class="nav-icon">♙</span>Poin Saya</a>
+        <a href="/"><span class="nav-icon">♙</span>Profil</a>
+        <a href="/"><span class="nav-icon">♜</span>Leaderboard</a>
+        <a href="/" class="logout"><span class="nav-icon">⇥</span>Keluar</a>
+      </nav>
+    </aside>
+
+    <main class="main">
+      <header class="heading">
+        <h1>Poin Saya</h1>
+        <p>Kumpulkan poin dari setiap transaksi dan tukarkan dengan hadiah menarik.</p>
+      </header>
+
+      <section class="points-banner">
+        <div class="points-info">
+          <div class="points-label"><span class="star">⭐</span><span>Total Poin</span></div>
+          <div class="points-total" id="totalPoints">1.250</div>
+        </div>
+      </section>
+
+      <h2 class="section-title">Tukar Poin</h2>
+      <section class="reward-list" id="rewardList">
+        <div class="reward">
+          <div class="reward-icon drink">🥤</div>
+          <div class="reward-info">
+            <div class="reward-name">Minuman Gratis</div>
+            <div class="reward-cost">500 poin</div>
+          </div>
+          <button class="redeem" data-cost="500" data-name="Minuman Gratis">Tukar</button>
+        </div>
+        <div class="reward">
+          <div class="reward-icon">🌟</div>
+          <div class="reward-info">
+            <div class="reward-name">Diskon 50%</div>
+            <div class="reward-cost">1.000 poin</div>
+          </div>
+          <button class="redeem" data-cost="1000" data-name="Diskon 50%">Tukar</button>
+        </div>
+        <div class="reward">
+          <div class="reward-icon food">🍛</div>
+          <div class="reward-info">
+            <div class="reward-name">Makanan Gratis</div>
+            <div class="reward-cost">2.000 poin</div>
+          </div>
+          <button class="redeem" data-cost="2000" data-name="Makanan Gratis">Tukar</button>
+        </div>
+      </section>
+      <div class="notice" id="notice" role="status"></div>
+
+      <h2 class="section-title">Riwayat Poin</h2>
+      <section class="history" id="historyList">
+        <div class="history-row">
+          <div class="history-icon">✚</div>
+          <div class="history-info">
+            <div class="history-points">+50 poin</div>
+            <div class="history-ref">Transaksi #ORD001234</div>
+          </div>
+          <time class="history-date">15 Nov 2024</time>
+        </div>
+        <div class="history-row">
+          <div class="history-icon">✚</div>
+          <div class="history-info">
+            <div class="history-points">+30 poin</div>
+            <div class="history-ref">Transaksi #ORD001233</div>
+          </div>
+          <time class="history-date">14 Nov 2024</time>
+        </div>
+      </section>
+    </main>
+  </div>
+</div>
+<script>
+let points = 1250;
+const totalPoints = document.getElementById("totalPoints");
+const notice = document.getElementById("notice");
+
+document.querySelectorAll(".redeem").forEach(button => {
+  button.addEventListener("click", () => {
+    const cost = Number(button.dataset.cost);
+    const name = button.dataset.name;
+
+    if (points < cost) {
+      notice.textContent = `Poin belum cukup untuk menukar ${name}.`;
+      notice.style.display = "block";
+      return;
+    }
+
+    const confirmed = confirm(`Tukar ${cost.toLocaleString("id-ID")} poin untuk ${name}?`);
+    if (!confirmed) return;
+
+    points -= cost;
+    totalPoints.textContent = points.toLocaleString("id-ID");
+    notice.textContent =
+      `Simulasi berhasil: ${name} ditukar. Sisa poin ${points.toLocaleString("id-ID")}.`;
+    notice.style.display = "block";
+  });
+});
+</script>
+</body>
+</html>
