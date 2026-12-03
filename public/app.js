@@ -1616,43 +1616,83 @@ const AVATAR_ICON_NAMES = [
   "cat", "dog", "rocket", "star", "bird", "fish", "paw-print"
 ];
 
+
+const AVATAR_ICON_NAMES = [
+  "user-round", "user", "smile", "graduation-cap", "leaf", "sprout",
+  "cat", "dog", "rocket", "star", "bird", "fish", "paw-print"
+];
+
 function renderAvatarInto(container, profile = {}) {
   if (!container) return;
+
   container.replaceChildren();
 
-  if (profile.avatar_filename) {
+  const filename = String(profile.avatar_filename || "").trim();
+
+  // Tampilkan foto profil jika nama file tersedia.
+  if (filename) {
     const image = document.createElement("img");
-    image.src = "/uploads/" + encodeURIComponent(profile.avatar_filename);
+
+    image.src = `/uploads/${encodeURIComponent(filename)}`;
     image.alt = "Foto profil";
     image.className = "avatar-photo";
-    image.addEventListener("error", () => {
-      renderAvatarInto(container, { avatar_icon: profile.avatar_icon || "user-round" });
-    }, { once: true });
+    image.loading = "eager";
+
+    image.onerror = () => {
+      image.remove();
+
+      // Jika foto gagal dimuat, tampilkan avatar pengganti.
+      renderAvatarFallback(container, profile.avatar_icon);
+    };
+
     container.appendChild(image);
     return;
   }
 
-  const value = profile.avatar_icon || "user-round";
-  // Avatar emoji disimpan sebagai nilai avatar_icon di database.
+  renderAvatarFallback(container, profile.avatar_icon);
+}
+
+function renderAvatarFallback(container, avatarValue) {
+  if (!container) return;
+
+  container.replaceChildren();
+
+  const value = avatarValue || "user-round";
+
+  // Jika nilai berupa emoji, tampilkan sebagai emoji.
   if (!AVATAR_ICON_NAMES.includes(value)) {
     const emoji = document.createElement("span");
     emoji.className = "avatar-emoji";
     emoji.textContent = value;
     emoji.setAttribute("aria-label", "Ikon avatar");
+
     container.appendChild(emoji);
     return;
   }
 
+  // Jika nilai berupa nama ikon Lucide.
   const icon = document.createElement("i");
   icon.setAttribute("data-lucide", value);
+
   container.appendChild(icon);
-  if (window.lucide) window.lucide.createIcons({ root: container });
+
+  if (window.lucide) {
+    window.lucide.createIcons({ root: container });
+  }
 }
 
 function renderProfileAvatar(profile = student) {
   const currentProfile = profile || {};
-  renderAvatarInto(document.getElementById("profileAvatar"), currentProfile);
-  renderAvatarInto(document.getElementById("headerStudentAvatar"), currentProfile);
+
+  renderAvatarInto(
+    document.getElementById("profileAvatar"),
+    currentProfile
+  );
+
+  renderAvatarInto(
+    document.getElementById("headerStudentAvatar"),
+    currentProfile
+  );
 }
 
 function showStudentProfile() {
